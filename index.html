@@ -148,6 +148,7 @@ nav.modes button[aria-pressed=true]{background:var(--teal);color:#fff}
 .fb{margin-top:16px;padding:14px 16px;border-radius:18px;background:light-dark(#fff3d1,#2e2a18);font-size:15px}
 .fb b{display:block;margin-bottom:2px}
 .end{text-align:center}
+.bank{max-width:520px;margin:10px auto 0;color:var(--soft);font-size:15px}.bank b{color:var(--ink)}.nw{color:var(--teal)}.rv{color:var(--coral)}
 .end .big{font-size:clamp(64px,13vw,120px);font-weight:900;color:var(--coral);line-height:1}
 .who{font-size:14px;color:var(--soft);margin:0 0 16px}
 .scn{display:flex;gap:14px;align-items:flex-end;margin-bottom:6px}
@@ -452,17 +453,104 @@ Q.push(
 {th:"mec",q:"Que sont les « impôts de production » ?",o:["Des taxes payées par les entreprises quel que soit leur bénéfice","Des taxes sur les produits importés","La TVA","Des cotisations salariales"],k:0,e:"Baissés d’environ 10 Md€ par an à partir de 2021 : un des « cadeaux » dont parle le kit."},
 {th:"mec",q:"Le « ruissellement », c’est l’idée que…",o:["Enrichir les plus riches profiterait à tous via l’investissement et l’emploi","L’argent public coule vers les régions","Les prix baissent avec le temps","Les impôts doivent être les mêmes pour tous"],k:0,e:"France Stratégie n’a pas trouvé d’effet clair de la suppression de l’ISF et de la flat tax sur l’investissement."}
 );
+const QQ=(th,q,o,e)=>Q.push({th,q,o,k:0,e});
+QQ("eco","Quel était le montant de la dette publique mi-2017, à l’arrivée d’Emmanuel Macron ?",["Environ 2 281 Md€","Environ 1 300 Md€","Environ 3 000 Md€","Environ 900 Md€"],"Elle atteint 3 595 Md€ mi-2026 selon l’Insee.");
+QQ("eco","En part de la richesse produite, de combien la dette a-t-elle augmenté entre mi-2017 et mi-2026 ?",["Environ 18 points de PIB","Environ 2 points","Environ 50 points","Elle a baissé"],"De 101,2 % à 119 % du PIB.");
+QQ("eco","Selon le kit, quelle part de la hausse de la dette sous Macron est liée au Covid ?",["Moins de la moitié","La totalité","Environ 90 %","Aucune"],"Le reste tient surtout aux baisses de recettes.");
+QQ("eco","Selon l’économiste Thomas Porcher, où la dette a-t-elle aussi explosé ?",["Aux États-Unis et au Royaume-Uni","Seulement en France","Uniquement en Suède","Nulle part ailleurs"],"Des pays bien moins protecteurs : la protection sociale n’explique pas tout.");
+QQ("eco","Quel ancien ministre a reconnu que la dette publique se « roule » (selon le kit) ?",["Bruno Le Maire","Jean-Luc Mélenchon","Marine Le Pen","Thomas Piketty"],"L’ancien ministre de l’Économie lui-même.");
+QQ("eco","Selon le kit, quand la charge des intérêts pesait-elle le plus par rapport à la richesse produite ?",["Dans les années 1980-1990","Dans les années 2000-2010","Elle n’a jamais varié","En 1945"],"Sans faire l’objet d’une telle obsession politique.");
+QQ("eco","Qu’héritent nos enfants, en plus de la dette ?",["Un patrimoine public : écoles, hôpitaux, transports","Rien","Uniquement des intérêts à payer","Une dette doublée automatiquement"],"La dette a financé ces équipements.");
+QQ("eco","Quelle est la « vraie dette » envers nos enfants selon le kit ?",["La dette écologique et le délabrement des services publics","La dette envers la BCE","Les prêts étudiants","La dette des communes"],"Laisser un pays délabré coûte plus cher qu’une ligne comptable.");
+QQ("eco","Quel objectif de dette vise le programme de LFI ?",["Revenir sous 100 % du PIB","Rembourser toute la dette en 5 ans","Doubler la dette","Atteindre 60 % dès 2027"],"Par la relance, de nouvelles recettes et la neutralisation de la dette BCE.");
+QQ("eco","Combien de dette française la Banque de France détient-elle pour la BCE, en euros ?",["Environ 400 à 470 Md€","Environ 40 à 70 Md€","Environ 1 500 Md€","Rien"],"Soit 18 à 19 % de la dette.");
+QQ("eco","Combien d’économistes ont signé en 2021 l’appel à annuler les dettes détenues par la BCE ?",["Plus d’une centaine","Une dizaine","Plus de 10 000","Aucun"],"Dont Thomas Piketty. Christine Lagarde l’a jugé « inenvisageable ».");
+QQ("eco","Quelle juridiction a jugé en 2018 que les rachats de dette par la BCE respectaient les traités ?",["La Cour de justice de l’Union européenne","Le Conseil d’État","La Cour des comptes","L’ONU"],"Arrêt Weiss du 11 décembre 2018.");
+QQ("eco","Quels pays ont, selon le kit, le même intérêt que la France à alléger la dette détenue par la BCE ?",["Italie, Espagne, Grèce, Belgique","Seulement l’Allemagne","Les États-Unis","Aucun"],"La France ne serait pas seule à négocier.");
+QQ("eco","Selon le kit, que font les grands groupes français depuis des années ?",["Dividendes records, investissement qui stagne","Investissement record, dividendes nuls","Ils baissent les deux","Ils augmentent les salaires de 20 %"],"L’argent part dans la finance plutôt que dans l’économie réelle.");
+QQ("eco","Que prévoit L’Avenir en commun pour les autoroutes ?",["Les renationaliser","Les privatiser davantage","Les rendre gratuites pour les camions","Les supprimer"],"Une des mesures de remise de l’économie au service de l’intérêt général.");
+QQ("eco","Combien rapporterait la suppression de la flat tax dans le contre-budget LFI 2027 ?",["9 Md€","90 Md€","0,9 Md€","Rien"],"Selon les chiffres présentés par LFI.");
+QQ("eco","Combien rapporterait l’« ISF climatique » du contre-budget LFI 2027 ?",["10 Md€","1 Md€","100 Md€","Rien"],"Selon les chiffres présentés par LFI.");
+QQ("eco","Combien rapporterait le rabot des grandes niches fiscales (crédit d’impôt recherche, pacte Dutreil…) selon LFI ?",["22 Md€","2 Md€","220 Md€","Rien"],"Le kit cite le crédit d’impôt recherche comme niche détournée par les grands groupes.");
+QQ("eco","Le contre-budget LFI prévoit une taxe Zucman sur les patrimoines de plus de…",["100 M€","1 M€","10 M€","10 Md€"],"Un impôt plancher sur les très grandes fortunes.");
+QQ("eco","Pourquoi LFI attend-elle début 2027 pour chiffrer tout le quinquennat ?",["Pour partir des comptes réels, une fois le budget 2027 du gouvernement voté","Parce que la loi l’interdit avant","Parce qu’elle n’a pas de programme","Pour copier les autres partis"],"Le budget 2027 d’urgence est, lui, déjà publié.");
+QQ("eco","Selon LFI, si les recettes étaient restées au niveau de 2017, le déficit serait de…",["2,9 % du PIB au lieu de 5,1 %","0 %","10 % du PIB","5,1 % quand même"],"C’est l’argument central : le déficit vient surtout de la baisse des recettes.");
+QQ("eco","Quelle dette publique le gouvernement prévoit-il pour 2027 ?",["121,7 % du PIB","90 % du PIB","150 % du PIB","60 % du PIB"],"Plus du double de la limite européenne de 60 %.");
+QQ("eco","Quelle est la limite européenne de dette publique ?",["60 % du PIB","100 % du PIB","3 % du PIB","Il n’y en a pas"],"Et 3 % du PIB pour le déficit.");
+QQ("eco","Combien les administrations publiques ont-elles versé en intérêts en 2025, contre 44,4 Md€ en 2017 ?",["64,7 Md€","4,7 Md€","647 Md€","Rien"],"Soit une hausse de 46 % en huit ans.");
+QQ("fic","Qu’a fait de Gaulle avec l’OTAN en 1966 ?",["Il a quitté son commandement intégré","Il l’a fondée","Il y a fait entrer l’URSS","Rien"],"Pour garder l’indépendance de la France. Sarkozy y est revenu en 2009.");
+QQ("fic","Que propose LFI pour l’Union européenne ?",["Ni sortie de l’UE ni de l’euro, mais en changer les règles","Sortir de l’UE","Sortir de l’euro","Fusionner avec l’Allemagne"],"Même en plan B.");
+QQ("fic","Qu’est-ce que le principe de non-régression défendu par LFI ?",["Les normes sociales et écologiques ne peuvent que monter, jamais baisser","Ne jamais augmenter les impôts","Geler les salaires","Interdire les élections"],"Pour tirer l’Europe vers le haut.");
+QQ("fic","Quel est le rang économique de la France dans l’Union européenne ?",["2e","1re","5e","10e"],"D’où un vrai pouvoir de négociation.");
+QQ("fic","Quelle dirigeante a obtenu un rabais sur la contribution de son pays au budget européen ?",["Margaret Thatcher","Angela Merkel","Ursula von der Leyen","Theresa May"],"Preuve qu’un pays peut peser dans la négociation.");
+QQ("fic","Combien coûteraient au moins les nouveaux EPR selon le kit ?",["153 Md€","15 Md€","1 530 Md€","Rien"],"Et ils ne verraient pas le jour avant plus d’une décennie.");
+QQ("fic","D’ici quand le programme veut-il sortir des énergies fossiles ?",["2050","2030","2100","Jamais"],"Renouvelables, sobriété et efficacité énergétique.");
+QQ("fic","Quelle République défend LFI ?",["Une VIe République parlementaire","Une monarchie constitutionnelle","Le maintien de la Ve telle quelle","Une République présidentielle renforcée"],"Pour redonner du pouvoir au Parlement et aux citoyens.");
+QQ("fic","Que propose LFI pour contrôler la police ?",["Une autorité de contrôle indépendante","Supprimer la police","Supprimer l’IGPN sans rien à la place","Rien"],"Pour rétablir la confiance entre police et population.");
+QQ("fic","Quel modèle de police LFI veut-il rétablir ?",["La police de proximité","Une police privée","La gendarmerie seule","Aucune police"],"Comme pilier du service public.");
+QQ("fic","Que propose LFI pour le cannabis ?",["Un monopole d’État sur le cannabis médical et récréatif","L’interdiction renforcée","La vente libre sans contrôle","Rien"],"Pour assécher le trafic.");
+QQ("fic","La laïcité impose la neutralité…",["Des services publics, pas de l’espace public","De la rue","De tous les citoyens","Des vêtements"],"Elle garantit la liberté de croire ou de ne pas croire.");
+QQ("fic","Combien de fois LFI a-t-elle déjà fait coalition avec le reste de la gauche ?",["Deux : la NUPES en 2022 et le NFP en 2024","Jamais","Une seule fois","Dix fois"],"Dès le premier tour, avec négociation sur le programme.");
+QQ("fic","Quel parti a rejoint la campagne de Jean-Luc Mélenchon selon le kit ?",["Génération.s","Les Républicains","Renaissance","Reconquête"],"Avec une majorité de députés communistes.");
+QQ("fic","Que prévoit LFI pour l’aide à l’Ukraine ?",["La maintenir jusqu’à la fin de l’agression russe","La couper immédiatement","Envoyer des troupes françaises","Rien"],"Le RN, lui, veut la couper six mois après son arrivée.");
+QQ("fic","À quoi Mélenchon conditionne-t-il un accord de paix en Ukraine ?",["Au retrait préalable des troupes russes","À une victoire russe","À la sortie de l’UE","À rien"],"Avec garanties de sécurité pour l’Ukraine et un vote des Ukrainiens.");
+QQ("fic","Quels candidats, donnés gagnants dans les sondages, n’ont pas été élus ?",["Balladur, Delors, Fillon","Chirac, Mitterrand, de Gaulle","Macron et Hollande","Aucun"],"Les sondages à quelques mois se trompent souvent.");
+QQ("fic","Quelle est la première préoccupation des Français selon le kit ?",["Le pouvoir d’achat","L’immigration","La sécurité routière","Le sport"],"Un terrain favorable à la gauche.");
+QQ("fic","Quelle mesure LFI a-t-elle bloquée selon le kit ?",["L’autorisation de pesticides toxiques","L’IVG dans la Constitution","La hausse du SMIC","La taxe Zucman"],"Le rôle normal d’une opposition.");
+QQ("gau","Combien de jours de congés payés les lois de 1936 accordent-elles ?",["15 jours","8 jours","30 jours","5 semaines"],"Lois des 20 et 21 juin 1936.");
+QQ("gau","Comment les congés payés ont-ils été votés à la Chambre en 1936 ?",["À l’unanimité","De justesse","Par référendum","Par ordonnance"],"Après recomptage des voix.");
+QQ("gau","Quand les accords de Matignon ont-ils été signés ?",["Le 7 juin 1936","Le 14 juillet 1789","Le 8 mai 1945","Le 10 mai 1981"],"Entre la CGT, le patronat et l’État.");
+QQ("gau","Quelle durée de travail hebdomadaire est fixée en 1936 ?",["40 heures","35 heures","39 heures","48 heures"],"Au lieu de 48 heures, sans baisse de salaire.");
+QQ("gau","Qui a préparé le plan de Sécurité sociale de 1945 ?",["Pierre Laroque","Léon Blum","Robert Badinter","Michel Rocard"],"Haut fonctionnaire, avec la mise en œuvre d’Ambroise Croizat.");
+QQ("gau","Quelle loi étend la Sécurité sociale à toute la population ?",["La loi Croizat du 22 mai 1946","La loi Veil de 1975","La loi Taubira de 2013","La loi Aubry de 1998"],"Les ordonnances de 1945 ne concernaient que les travailleurs.");
+QQ("gau","Comment s’appelait le programme du Conseil national de la Résistance ?",["Les Jours heureux","Le Grand Soir","L’Avenir en commun","Le Programme commun"],"Il prévoyait un plan complet de sécurité sociale.");
+QQ("gau","En quelle année la 5e semaine de congés payés a-t-elle été généralisée ?",["1982","1936","1968","2000"],"Ordonnance du 16 janvier 1982, avec les 39 heures.");
+QQ("gau","Quel Premier ministre a pris les ordonnances sociales de 1982 ?",["Pierre Mauroy","Michel Rocard","Lionel Jospin","Laurent Fabius"],"Sous la présidence de François Mitterrand.");
+QQ("gau","Depuis quand l’abolition de la peine de mort est-elle inscrite dans la Constitution ?",["2007","1981","1945","2024"],"La loi Badinter date du 9 octobre 1981.");
+QQ("gau","Combien d’heures de débats parlementaires pour le mariage pour tous ?",["Plus de 170 heures","Environ 2 heures","Environ 10 heures","Aucun débat"],"Loi promulguée le 17 mai 2013.");
+QQ("gau","Le mariage pour tous a fait de la France le combientième pays européen à l’autoriser ?",["Le 9e","Le 1er","Le 27e","Le dernier"],"Promesse de campagne de François Hollande.");
+QQ("gau","Quand la loi créant la CMU a-t-elle été votée ?",["Le 27 juillet 1999","Le 1er mai 1936","Le 4 mars 2024","Le 9 octobre 1981"],"Portée par Martine Aubry, ministre de l’Emploi et de la Solidarité.");
+QQ("gau","Quel gouvernement avait supprimé l’impôt sur les grandes fortunes en 1986 ?",["Celui de Jacques Chirac","Celui de Michel Rocard","Celui de Lionel Jospin","Celui de Pierre Mauroy"],"Rocard le rétablit en 1988 sous le nom d’ISF pour financer le RMI.");
+QQ("gau","Combien de parlementaires ont voté l’inscription de l’IVG dans la Constitution ?",["780","72","300","902"],"Contre 72, le 4 mars 2024.");
+QQ("gau","Les ordonnances de 1945 sur la Sécurité sociale ont été prises sous le gouvernement de…",["Charles de Gaulle","Léon Blum","François Mitterrand","Pierre Mauroy"],"Gouvernement provisoire issu de la Libération, avec communistes, socialistes et démocrates-chrétiens.");
+QQ("mob","Combien coûterait le triplement du chèque énergie dans le plan d’urgence ?",["3,4 Md€","34 Md€","0,3 Md€","Rien"],"Pour les 30 % des foyers les plus modestes.");
+QQ("mob","Combien coûterait la hausse du SMIC deux années de suite dans le plan d’urgence ?",["1 Md€","10 Md€","100 Md€","Rien"],"Selon les chiffres du kit.");
+QQ("mob","Combien coûte au total le plan d’urgence proposé par Anne-Laure Delatte ?",["16 Md€","1,6 Md€","160 Md€","Rien"],"À comparer aux 70 Md€ débloqués en 2020 pour le Covid.");
+QQ("mob","À qui irait le chèque énergie triplé ?",["Aux 30 % des foyers les plus modestes","À tous les foyers","Aux entreprises","Aux propriétaires"],"Une aide ciblée.");
+QQ("mob","Selon Acrimed, quelle part du temps des JT de France 2 portait sur les violences policières ?",["3 %","30 %","50 %","75 %"],"Soit 47 secondes d’antenne.");
+QQ("mob","Selon Acrimed, quelle part du temps des JT de France 2 portait sur les revendications lycéennes ?",["8 %","45 %","75 %","0 %"],"Contre 75 % aux dégradations.");
+QQ("mob","Combien de saisines visant les forces de l’ordre le Défenseur des droits avait-il reçues au 20 octobre ?",["46","4","460","Aucune"],"Depuis le début du mouvement.");
+QQ("mob","Quel texte international protège la liberté de réunion pacifique ?",["L’article 20 de la Déclaration universelle des droits de l’Homme","Le traité de Maastricht","Le Code de la route","La Constitution américaine"],"En France, le Conseil d’État en rappelle les limites.");
+QQ("mob","Pour le Conseil d’État, une interdiction de manifester doit être…",["Adaptée, nécessaire et proportionnée","Automatique","Décidée par le préfet sans justification","Permanente"],"C’est une mesure de dernier recours.");
+QQ("mob","Combien de mesures demande le mouvement lycéen et étudiant ?",["10","3","50","Aucune"],"Rénovation, embauches, fin de Parcoursup, logement…");
+QQ("mob","Selon les chiffres avancés, quelle part des commerces endommagés sont de grandes enseignes ?",["75 %","5 %","25 %","100 %"],"Généralement assurées.");
+QQ("mob","Combien de personnes ont manifesté le 17 octobre selon le kit ?",["Près d’un million","Quelques centaines","Environ 10 000","50 millions"],"Dans une ambiance très majoritairement pacifique.");
+QQ("mob","Quel est le premier conseil pour manifester en sécurité ?",["Ne pas y aller seul·e","Y aller de nuit","Se placer devant les forces de l’ordre","Ne prévenir personne"],"Avec des proches ou un groupe.");
+QQ("mec","Qu’est-ce que le PIB ?",["La valeur de toutes les richesses produites en un an","Le montant de la dette","Le budget de l’État","Le total des impôts"],"On s’en sert comme règle pour comparer dette et dépenses à la taille de l’économie.");
+QQ("mec","Quelle est la différence entre déficit et dette ?",["Le déficit est le trou d’une année, la dette l’accumulation des déficits passés","C’est la même chose","La dette est annuelle, le déficit est cumulé","Le déficit ne concerne que les ménages"],"Le déficit d’une année vient s’ajouter à la dette.");
+QQ("mec","La charge de la dette, c’est…",["Ce que l’État paie chaque année en intérêts","Le remboursement total de la dette","Un impôt sur les épargnants","Le budget de la BCE"],"Sans rembourser le capital.");
+QQ("mec","Qu’est-ce que l’austérité ?",["Réduire le déficit surtout en coupant dans les dépenses publiques","Taxer davantage les plus riches","Relancer l’investissement public","Baisser les taux d’intérêt"],"Plutôt qu’en augmentant les recettes ou en relançant l’activité.");
+QQ("mec","Que sont les prélèvements obligatoires ?",["Les impôts et les cotisations sociales","Uniquement la TVA","Les amendes","Les dons aux associations"],"Leur niveau dépend de ce qui est financé en commun.");
+QQ("mec","Qu’est-ce que l’IFI ?",["Un impôt sur la seule fortune immobilière","Un impôt sur le revenu","Une taxe sur les sociétés","Un impôt sur les héritages"],"Il a remplacé l’ISF en 2018.");
+QQ("mec","Qui possède la Banque de France ?",["L’État, à 100 %","La BCE","Des actionnaires privés","Les grandes banques"],"D’où l’image de la poche droite et de la poche gauche.");
+QQ("mec","Pourquoi la BCE a-t-elle racheté des dettes d’État ?",["Pour faire baisser les taux et soutenir l’économie en crise","Pour sanctionner les États","Pour financer l’Allemagne","Par erreur"],"À partir de 2015, puis pendant le Covid.");
+QQ("mec","Que désigne le « financement monétaire » interdit par les traités européens ?",["Une banque centrale qui finance directement les États en créant de la monnaie","Des États qui prêtent aux banques","Des impôts qui financent l’État","L’usage de l’euro"],"C’est l’argument des opposants à l’annulation de la dette détenue par la BCE.");
+QQ("mec","Pourquoi un État n’a-t-il pas besoin de rembourser toute sa dette ?",["Il ne meurt jamais et peut réemprunter à chaque échéance","La dette s’efface tous les 10 ans","La BCE paie à sa place","C’est faux, il doit tout rembourser"],"Contrairement à un ménage.");
+QQ("mec","Un impôt progressif, c’est…",["Un impôt dont le taux augmente avec le revenu","Un taux unique pour tous","Un impôt qui baisse chaque année","Une taxe sur les produits"],"La flat tax a sorti les revenus du capital de cette logique.");
+QQ("mec","Qu’est-ce qu’une niche fiscale ?",["Une réduction ou exonération d’impôt accordée à certains","Un nouvel impôt","Un paradis fiscal","Un compte bancaire"],"Le crédit d’impôt recherche en est une.");
+QQ("mec","Que mesure un taux d’intérêt ?",["Le prix payé pour emprunter, en pourcentage","Le taux de chômage","L’inflation","La croissance"],"Quand il monte, la charge de la dette augmente.");
 const KEY="args2027v1";
-let S={known:{},again:{},best:null,rep:0};
+let S={known:{},again:{},best:null,rep:0,qs:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+S.qs=S.qs||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
-const DESC={cards:"Lis la phrase entendue, réponds dans ta tête, puis retourne la carte. Les + expliquent les mots compliqués.",quiz:"10 questions sur les chiffres, les faits et les mécanismes. Choisis un thème ou mélange tout.",rep:"Une phrase entendue à table : choisis la réplique qui convainc sans rompre le lien.",frise:"Ce que la gauche a obtenu, date par date. Touche une étape pour revoir les faits."};
+const DESC={cards:"Lis la phrase entendue, réponds dans ta tête, puis retourne la carte. Les + expliquent les mots compliqués.",quiz:"10 questions par partie, tirées d’une banque de "+Q.length+" questions : d’abord celles que tu n’as jamais vues, puis celles que tu as ratées.",rep:"Une phrase entendue à table : choisis la réplique qui convainc sans rompre le lien.",frise:"Ce que la gauche a obtenu, date par date. Touche une étape pour revoir les faits."};
 let mode="cards",filt="all",deck=[],i=0;
 
 function stats(){$("sKnown").textContent=Object.keys(S.known).length+" / "+C.length;$("sBest").textContent=S.best==null?"–":S.best+" / 10";$("sRep").textContent=S.rep}
-const chipsDef=()=>{const src=mode==="cards"?C:Q;return [["all","Tout"]].concat(Object.keys(TH).filter(k=>src.some(x=>x.th===k)).map(k=>[k,TH[k]])).concat(mode==="cards"?[["again","À revoir"]]:[])};
-function chips(){if(mode==="cards"&&filt==="mec")filt="all";if(mode==="rep"||mode==="frise"){$("chips").innerHTML="";return}
+const chipsDef=()=>{const src=mode==="cards"?C:Q;return [["all","Tout"]].concat(Object.keys(TH).filter(k=>src.some(x=>x.th===k)).map(k=>[k,TH[k]])).concat(mode==="cards"?[["again","À revoir"]]:mode==="quiz"&&Object.values(S.qs).some(r=>!r.ok)?[["err","Mes erreurs"]]:[])};
+function chips(){if(mode==="cards"&&(filt==="mec"||filt==="err"))filt="all";if(mode==="quiz"&&filt==="err"&&!Object.values(S.qs).some(r=>!r.ok))filt="all";if(mode==="rep"||mode==="frise"){$("chips").innerHTML="";return}
  if(mode!=="cards"&&filt==="again")filt="all";
  $("chips").innerHTML=chipsDef().map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filt}">${l}</button>`).join("")}
 function build(){deck=C.filter(c=>filt==="all"?true:filt==="again"?S.again[c.id]:c.th===filt);if(i>=deck.length)i=0}
@@ -476,14 +564,18 @@ function mark(k){const c=deck[i];if(!c)return;
  save();stats();const was=deck.length;build();if(filt!=="again"||deck.length===was)i=(i+1)%Math.max(deck.length,1);card()}
 
 let qz=null;
-function startQuiz(){const pool=Q.filter(q=>filt==="all"||q.th===filt).slice().sort(()=>Math.random()-.5).slice(0,10);qz={l:pool,n:0,sc:0,done:false};quiz()}
+const inF=q=>filt==="all"||(filt==="err"?!!(S.qs[q.q]&&!S.qs[q.q].ok):q.th===filt);
+const pr=q=>{const r=S.qs[q.q];return !r?0:(!r.ok?1:2)};
+function startQuiz(){const pool=Q.filter(inF);const l=pool.map(q=>[pr(q),Math.random(),q]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,10).map(x=>x[2]);qz={l,n:0,sc:0};quiz()}
+function bank(){const pool=Q.filter(q=>filt==="err"||inF(q));const seen=pool.filter(q=>S.qs[q.q]).length;return {tot:pool.length,seen,err:pool.filter(q=>S.qs[q.q]&&!S.qs[q.q].ok).length}}
 function quiz(){const b=$("quiz");const t=qz.l.length;
  if(qz.n>=t){const s=Math.round(qz.sc*10/t);if(t===10&&(S.best==null||s>S.best)){S.best=s;save();stats()}
-  b.innerHTML=`<div class="end"><div class="big">${qz.sc}/${t}</div><h2>${qz.sc>=t*.8?"Tu es prête pour le repas de famille !":qz.sc>=t/2?"Pas mal, encore un tour ?":"Retourne quelques cartes et réessaie."}</h2><div class="ctrl"><button class="btn ok" id="qAgain">Nouveau quiz</button></div></div>`;return}
- const q=qz.l[qz.n];
- b.innerHTML=`<div class="bar"><i style="width:${qz.n/t*100}%"></i></div><p class="who">Question ${qz.n+1} sur ${t} · ${TH[q.th]}</p><h2>${q.q}</h2><div class="opts">${q.o.map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}</div><div id="qfb"></div>`}
+  const bk=bank();b.innerHTML=`<div class="end"><div class="big">${qz.sc}/${t}</div><h2>${qz.sc>=t*.8?"Tu es prête pour le repas de famille !":qz.sc>=t/2?"Pas mal, encore un tour ?":"Retourne quelques cartes et réessaie."}</h2><p class="bank">Tu as déjà vu <b>${bk.seen}</b> questions sur <b>${bk.tot}</b>${filt==="all"?"":" dans ce thème"}. ${bk.err?`${bk.err} à retravailler : elles reviendront en priorité une fois les nouvelles épuisées, ou tout de suite avec « Mes erreurs ».`:"Aucune erreur en attente, bravo !"}</p><div class="ctrl"><button class="btn ok" id="qAgain">Nouveau quiz</button></div></div>`;return}
+ if(!t){b.innerHTML=`<div class="end"><h2>Rien à revoir ici, bravo !</h2><div class="ctrl"><button class="btn ok" id="qAll">Tout le quiz</button></div></div>`;return}
+ const q=qz.l[qz.n];const st=S.qs[q.q];
+ b.innerHTML=`<div class="bar"><i style="width:${qz.n/t*100}%"></i></div><p class="who">Question ${qz.n+1} sur ${t} · ${TH[q.th]} · ${!st?"<b class=\"nw\">Nouvelle</b>":st.ok?"Déjà réussie":"<b class=\"rv\">À retravailler</b>"}</p><h2>${q.q}</h2><div class="opts">${q.o.map((o,j)=>[o,j]).sort(()=>Math.random()-.5).map(([o,j])=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}</div><div id="qfb"></div>`}
 function answer(j){const q=qz.l[qz.n];const bs=document.querySelectorAll("#quiz .opt");bs.forEach(x=>{const k=+x.dataset.j;x.disabled=true;if(k===q.k)x.classList.add("good");else if(k===j)x.classList.add("bad")});
- const ok=j===q.k;if(ok)qz.sc++;
+ const ok=j===q.k;if(ok)qz.sc++;S.qs[q.q]={n:((S.qs[q.q]||{}).n||0)+1,ok};save();
  $("qfb").innerHTML=`<div class="fb"><b>${ok?"Exact !":"Pas tout à fait."}</b>${q.e}</div><div class="ctrl"><button class="btn ok" id="qNext">Suivante</button></div>`;$("qNext").focus()}
 
 let ri=0,rOrder=[];
@@ -511,9 +603,9 @@ $("prev").onclick=()=>{if(deck.length){i=(i-1+deck.length)%deck.length;card()}};
 $("next").onclick=()=>{if(deck.length){i=(i+1)%deck.length;card()}};
 $("know").onclick=()=>mark(1);$("again").onclick=()=>mark(0);
 $("shuffle").onclick=()=>{deck.sort(()=>Math.random()-.5);i=0;card()};
-$("reset").onclick=()=>{S={known:{},again:{},best:null,rep:0};save();stats();build();card()};
+$("reset").onclick=()=>{S={known:{},again:{},best:null,rep:0,qs:{}};save();stats();build();card()};
 document.addEventListener("keydown",e=>{if(mode!=="cards"||e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
-$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="qAgain")return startQuiz();if(b.id==="qNext"){qz.n++;return quiz()}if(b.dataset.j!=null)answer(+b.dataset.j)});
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="qAgain"){chips();return startQuiz()}if(b.id==="qAll"){filt="all";chips();return startQuiz()}if(b.id==="qNext"){qz.n++;return quiz()}if(b.dataset.j!=null)answer(+b.dataset.j)});
 $("rep").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="rAgain")return startRep();if(b.id==="rNext"){ri++;return rep()}if(b.dataset.k!=null)repAns(+b.dataset.k)});
 stats();setMode("cards");
 
