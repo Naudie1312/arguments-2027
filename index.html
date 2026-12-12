@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes arguments 2027</title>
-<meta name="claude:search" content="Application de révision ludique pour mémoriser des arguments de campagne sur l’économie, la dette, les objections courantes et les mobilisations. On retourne des cartes, on répond à des quiz chiffrés et on s’entraîne à choisir la meilleure réplique face à des proches illustrés. Style doux et coloré, menthe, corail et jaune, avec des personnages autour d’une table.">
+<meta name="claude:search" content="Application de révision ludique pour mémoriser des arguments de campagne sur l’économie, la dette, les objections courantes et les mobilisations. On retourne des cartes, on répond à des quiz chiffrés, on s’entraîne à choisir la meilleure réplique face à des proches illustrés et on parcourt une frise des conquêtes sociales. Style doux et coloré, menthe, corail et jaune, avec des personnages autour d’une table.">
 <meta name="theme-color" content="#d6f0e8">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -64,6 +64,7 @@ nav.modes button[aria-pressed=true]{background:var(--teal);color:#fff}
         <button id="mCards" data-m="cards" aria-pressed="true">Cartes</button>
         <button id="mQuiz" data-m="quiz" aria-pressed="false">Quiz</button>
         <button id="mRep" data-m="rep" aria-pressed="false">Réplique express</button>
+        <button id="mFrise" data-m="frise" aria-pressed="false">Frise</button>
       </nav>
     </div>
     <svg class="scene" id="scene" viewBox="0 0 560 360" role="img" aria-label="Quatre proches discutent autour d’une table"></svg>
@@ -75,6 +76,7 @@ nav.modes button[aria-pressed=true]{background:var(--teal);color:#fff}
 .chips button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1c3533}
 .panel[hidden]{display:none}
+.mdesc{max-width:760px;margin:0 auto 12px;font-size:16px;font-weight:600;color:var(--soft);text-align:center}
 .stage{perspective:1600px;max-width:760px;margin:0 auto}
 .flip{position:relative;height:clamp(420px,62vh,560px);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1);cursor:pointer;border-radius:28px}
 .flip.on{transform:rotateY(180deg)}
@@ -91,7 +93,7 @@ nav.modes button[aria-pressed=true]{background:var(--teal);color:#fff}
 .back h3:first-child{margin-top:0}
 .back ul{margin:0;padding-left:20px}.back li{margin:5px 0}
 .back blockquote{margin:0;background:var(--coral);color:#fff;border-radius:20px 20px 20px 6px;padding:14px 18px;font-weight:700}
-.back .contra{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;font-size:15px;color:#d7e6e1}
+.dlg{display:grid;gap:8px}.dlg p{margin:0;padding:10px 14px;max-width:92%;font-size:15px}.them{justify-self:start;background:rgba(255,255,255,.12);border-radius:18px 18px 18px 4px}.them::before{content:"Ton interlocuteur";display:block;font-size:12px;font-weight:800;color:var(--sun)}.me{justify-self:end;background:var(--sun);color:#1c3533;font-weight:700;border-radius:18px 18px 4px 18px}.me::before{content:"Ta réplique";display:block;font-size:12px;font-weight:900;color:#174e49}
 .ctrl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px auto 0;max-width:760px}
 .btn{min-height:48px;padding:10px 20px;border-radius:999px;font-weight:800;border:2px solid var(--line);background:var(--card)}
 .btn.ko{background:light-dark(#ffe1d6,#4a2a22);border-color:transparent}
@@ -103,6 +105,7 @@ nav.modes button[aria-pressed=true]{background:var(--teal);color:#fff}
 </style>
 <main class="band">
   <div class="wrap">
+    <p class="mdesc" id="mDesc"></p>
     <div class="chips" id="chips" role="group" aria-label="Thèmes"></div>
 
     <section class="panel" id="pCards" aria-label="Cartes">
@@ -146,8 +149,22 @@ nav.modes button[aria-pressed=true]{background:var(--teal);color:#fff}
 </style>
     <section class="panel" id="pQuiz" aria-label="Quiz" hidden><div class="qbox" id="quiz"></div></section>
     <section class="panel" id="pRep" aria-label="Réplique express" hidden><div class="qbox" id="rep"></div></section>
+<style>
+.frise{max-width:760px;margin:0 auto;position:relative;padding-left:34px}
+.frise::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;width:4px;border-radius:4px;background:linear-gradient(var(--teal),var(--coral),var(--sun))}
+.fi{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px 18px;margin-bottom:12px}
+.fi::before{content:"";position:absolute;left:-30px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--coral)}
+.fi summary{display:flex;gap:16px;align-items:center;cursor:pointer;list-style:none;min-height:48px}
+.fi summary::-webkit-details-marker{display:none}
+.fi summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:900;color:var(--teal)}
+.fi[open] summary::after{content:"–"}
+.yr{font-size:26px;font-weight:900;color:var(--coral);min-width:64px}
+.fi b{font-size:18px}.fi small{display:block;color:var(--soft);font-size:14px}
+.fi ul{margin:6px 0 10px;padding-left:20px}.fi li{margin:4px 0}
+</style>
+    <section class="panel" id="pFrise" aria-label="Frise" hidden><div class="frise" id="frise"></div></section>
 
-    <p class="note">Fiches de révision tirées d’un kit militant. Chiffres vérifiés en décembre 2026 : dette publique fin juin 2026 (Insee), contre-budget du RN du 6 octobre 2026, étude du Conseil d’analyse économique sur l’exil fiscal. Les encadrés « On pourra te répondre » t’aident à anticiper les objections.</p>
+    <p class="note">Fiches de révision tirées d’un kit militant. Chiffres vérifiés en décembre 2026 : dette publique fin juin 2026 (Insee), contre-budget du RN du 6 octobre 2026, étude du Conseil d’analyse économique sur l’exil fiscal. Au dos des cartes, la partie « Et s’il ou elle te répond… » te prépare à la contre-attaque.</p>
   </div>
 </main>
 
@@ -282,23 +299,79 @@ const avOf=id=>{let n=0;for(const ch of id)n+=ch.charCodeAt(0);return P[n%P.leng
  `<g class="float"><rect x="16" y="36" width="140" height="48" rx="22" fill="#fff"/><path d="M60 82l-8 16 22-16z" fill="#fff"/><text x="86" y="67" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#174e49">Et la dette ?</text></g>`+
  `<g class="float d1"><rect x="250" y="18" width="150" height="48" rx="22" fill="#2a9d8f"/><path d="M320 64l4 18 14-18z" fill="#2a9d8f"/><text x="325" y="49" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#fff">On en parle !</text></g>`+
  `<g class="float d2"><rect x="430" y="60" width="104" height="48" rx="22" fill="#ff7a5c"/><path d="M470 106l2 18 16-18z" fill="#ff7a5c"/><text x="482" y="91" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#fff">Ah oui ?</text></g>`}
+TH.gau="Conquêtes de la gauche";
+const CR={
+e1:["« C’est le Covid et la crise de l’énergie, pas les baisses d’impôts. »","« Le Covid explique moins de la moitié de la hausse. Les baisses d’impôts, elles, coûtent environ 62 milliards chaque année, crise ou pas. »"],
+e2:["« Les taux remontent : les intérêts vont devenir le premier poste du budget. »","« Raison de plus pour faire baisser les taux : neutraliser la dette détenue par la BCE et relancer l’activité. Fermer des classes n’a jamais fait baisser un taux d’intérêt. »"],
+e3:["« Personne ne veut tout rembourser, juste stabiliser en maîtrisant les dépenses. »","« D’accord sur l’objectif, pas sur la méthode : en Grèce et en Espagne, l’austérité a fait grimper le poids de la dette. On stabilise avec plus de recettes et plus d’activité. »"],
+e4:["« Les traités l’interdisent, l’Allemagne refusera. »","« La Cour de justice de l’UE a déjà validé les rachats de dette par la BCE : c’est un choix politique. Et l’Italie, l’Espagne ou la Belgique ont le même intérêt que nous. »"],
+e5:["« Baisser l’impôt sur les sociétés attire les investisseurs. »","« On l’a fait : les dividendes ont battu des records, l’investissement a stagné. Ce qui attire vraiment, ce sont des routes, des chercheurs, des salariés formés, et ça se finance par l’impôt. »"],
+e6:["« Les recettes sur les riches sont surestimées, ils vont optimiser. »","« Le Conseil d’analyse économique montre que l’exil fiscal reste marginal, environ 0,2 % par an. Et on peut fermer les niches et imposer selon la durée de résidence. »"],
+e7:["« Augmenter vite le SMIC va couler les petites entreprises. »","« Un salaire en plus se dépense chez le boulanger et le garagiste du coin : ce sont les PME qui en profitent d’abord. L’Espagne a augmenté les bas salaires et le chômage a baissé. »"],
+e8:["« Même en corrigeant, la France reste parmi les pays les plus taxés. »","« Oui, et c’est un choix : en échange, soins, école et retraites sont couverts pour tous. Une famille américaine paie souvent plus de sa poche pour moins de protection. »"],
+f1:["« La relance, on a essayé en 1981, et ça a fini en tournant de la rigueur. »","« En 1981, la France relançait seule avec des taux à deux chiffres. Aujourd’hui, l’Espagne montre que relever les bas salaires peut faire baisser le chômage et stabiliser la dette. »"],
+f2:["« Le CAE reconnaît quand même que la fiscalité fait partir des riches. »","« Oui, mais très peu : au pire 350 ménages de plus après 2013, et 0,03 % d’activité en moins pour un ISF de 4 milliards. Ce que ça rapporte pèse bien plus. »"],
+f3:["« Leur plan B de 2017 prévoyait bien une sortie de l’UE. »","« C’était il y a dix ans, et le programme actuel l’a abandonné. Changer de position, c’est plutôt une preuve de pragmatisme. »"],
+f4:["« Sans nouveaux EPR, on dépendra du renouvelable intermittent. »","« Les réacteurs actuels tournent au moins jusqu’en 2038. Les EPR coûtent au moins 153 milliards et n’arriveraient pas avant dix ans : le renouvelable se construit beaucoup plus vite. »"],
+f5:["« LFI aussi tient des propos outranciers, c’est du populisme. »","« On peut critiquer un ton. Mais la préférence nationale inscrit l’inégalité dans la loi : ce n’est pas du même ordre. »"],
+f13:["« Il a longtemps été complaisant avec la Russie. »","« Certaines déclarations passées ont pu le laisser croire. Depuis 2022, c’est clair : condamnation de l’invasion et aide à l’Ukraine maintenue. Le RN, lui, a été financé par des prêts russes. »"],
+f14:["« Bardella nie, et Marine Le Pen a écarté son père et reconnu la responsabilité de l’État dans la rafle du Vel d’Hiv. »","« Mediapart et Le Monde disent avoir authentifié les messages, et plusieurs cadres actuels ont des liens avec le négationnisme. Changer de façade ne change pas l’histoire d’un parti. »"],
+f15:["« Les sondages de second tour le donnent perdant. »","« Les sondages à cinq mois se sont souvent trompés : Balladur, Fillon… Et en 2024, les électeurs ont fait barrage au RN même face à LFI. »"],
+f16:["« LFI impose ses conditions aux autres partis. »","« Les alliances se négocient sur le programme : c’est ce qui a permis la NUPES puis le NFP. Et LFI propose que chaque parti garde son identité. »"]
+};
+C.forEach(x=>{x.c=null;if(CR[x.id]){x.c=CR[x.id][0];x.r=CR[x.id][1]}});
+C.push(
+{id:"g1",th:"gau",t:"1936",y:1936,n:"Front populaire",s:"Congés payés, 40 heures, conventions collectives",q:"« Les congés payés, on les doit à qui ? »",a:["Juin 1936 : le gouvernement du Front populaire de Léon Blum, porté par une grande grève ouvrière.","Accords de Matignon : hausses de salaires, conventions collectives, délégués du personnel.","Lois de juin 1936 : 2 semaines de congés payés et semaine de 40 heures."],p:"« Les congés payés n’ont pas été offerts : la gauche et les grévistes de 1936 les ont gagnés. »"},
+{id:"g2",th:"gau",t:"1945",y:1945,n:"Sécurité sociale",s:"Santé, retraites, allocations familiales pour tous",q:"« La Sécu, c’est une idée de qui ? »",a:["Inspirée du programme du Conseil national de la Résistance.","Ordonnances d’octobre 1945, mises en place à partir de 1946 par le ministre communiste du Travail Ambroise Croizat, avec Pierre Laroque.","Le principe : chacun cotise selon ses moyens et reçoit selon ses besoins."],p:"« La Sécu a été bâtie dans un pays ruiné par la guerre. Dire qu’on n’a plus les moyens, c’est un choix politique. »"},
+{id:"g3",th:"gau",t:"1981",y:1981,n:"Abolition de la peine de mort",s:"La loi Badinter",q:"« Qui a aboli la peine de mort ? »",a:["Promesse de campagne de François Mitterrand, alors que l’opinion y était majoritairement opposée.","Loi du 9 octobre 1981, défendue par le garde des Sceaux Robert Badinter.","Inscrite dans la Constitution en 2007."],p:"« Une victoire du courage politique : la gauche l’a faite alors que l’opinion était contre. »"},
+{id:"g4",th:"gau",t:"1982",y:1982,n:"Retraite à 60 ans, 5e semaine",s:"39 heures, droits des salariés, fin de la pénalisation de l’homosexualité",q:"« La retraite à 60 ans, ça vient d’où ? »",a:["Ordonnances de 1982 : retraite à 60 ans, 5e semaine de congés payés, semaine de 39 heures.","Lois Auroux : droit d’expression des salariés, comités d’entreprise renforcés.","Remboursement de l’IVG par la Sécurité sociale (loi Roudy) et fin de la discrimination pénale de l’homosexualité."]},
+{id:"g5",th:"gau",t:"1988",y:1988,n:"Revenu minimum (RMI)",s:"Un filet de sécurité pour les plus pauvres",q:"« Le revenu minimum, c’est la gauche ? »",a:["Revenu minimum d’insertion créé en 1988 par le gouvernement de Michel Rocard.","Financé notamment par la création de l’impôt de solidarité sur la fortune (ISF).","C’est l’ancêtre de l’actuel RSA."],p:"« Le RMI était financé par l’ISF : taxer les plus riches pour protéger les plus pauvres, ça a déjà marché. »"},
+{id:"g6",th:"gau",t:"1998",y:1998,n:"35 heures",s:"Les lois Aubry",q:"« Les 35 heures, c’était une bonne idée ? »",a:["Lois Aubry de 1998 et 2000, sous le gouvernement de Lionel Jospin.","Objectif : partager le travail et gagner du temps libre.","La Dares estime qu’elles ont créé environ 350 000 emplois entre 1998 et 2002."],c:"« Les 35 heures ont tué la compétitivité. »",r:"« La productivité horaire française reste parmi les plus élevées d’Europe. Et les entreprises ont obtenu en échange des baisses de cotisations et plus de souplesse. »"},
+{id:"g7",th:"gau",t:"1999",y:1999,n:"CMU et PACS",s:"Des soins pour tous, des droits pour tous les couples",q:"« Qu’a fait la gauche pour l’accès aux soins ? »",a:["1999 : la Couverture maladie universelle (CMU), portée par Martine Aubry, ouvre les soins aux plus précaires.","1999 : le PACS reconnaît les couples non mariés, y compris de même sexe.","Même période : la dette baisse en part du PIB sous le gouvernement Jospin."]},
+{id:"g8",th:"gau",t:"2013",y:2013,n:"Mariage pour tous",s:"La loi Taubira",q:"« Le mariage pour tous, c’est grâce à qui ? »",a:["Loi du 17 mai 2013, portée par la garde des Sceaux Christiane Taubira, sous François Hollande.","Elle ouvre le mariage et l’adoption aux couples de même sexe.","Adoptée malgré une forte mobilisation de la droite contre."]},
+{id:"g9",th:"gau",t:"2024",y:2024,n:"L’IVG dans la Constitution",s:"Une idée portée par LFI",q:"« L’IVG dans la Constitution, c’est qui ? »",a:["1975 : la loi Veil, portée par un gouvernement de droite, est adoptée grâce aux voix de la gauche.","Novembre 2022 : l’Assemblée adopte la proposition de LFI d’inscrire l’IVG dans la Constitution.","4 mars 2024 : le Congrès réuni à Versailles vote l’inscription."]}
+);
+Q.push(
+{th:"eco",q:"Déficit public de la France en 2025 (Insee) ?",o:["152,5 Md€, soit 5,1 % du PIB","50 Md€, soit 2 % du PIB","300 Md€, soit 10 % du PIB","Aucun déficit"],k:0,e:"Après 5,8 % du PIB en 2024."},
+{th:"eco",q:"Combien coûtent chaque année les baisses d’impôts accordées aux plus riches et aux grandes entreprises (selon le kit) ?",o:["6 Md€","62 Md€","620 Md€","Rien, elles s’autofinancent"],k:1,e:"Et l’investissement promis n’a pas suivi, selon France Stratégie."},
+{th:"eco",q:"Montant estimé des aides publiques aux entreprises chaque année (selon le kit) ?",o:["15 à 20 Md€","150 à 200 Md€","Plus de 500 Md€","Moins de 5 Md€"],k:1,e:"Souvent versées sans contrepartie, par exemple en emplois."},
+{th:"eco",q:"Avec des taux autour de 4,2 %, de combien la charge de la dette augmente-t-elle chaque année (selon le kit) ?",o:["1 Md€","Environ 10 Md€","100 Md€","Elle baisse"],k:1,e:"D’où l’intérêt de faire baisser les taux plutôt que de couper dans les services publics."},
+{th:"eco",q:"Combien de dépenses d’urgence prévoit le contre-budget 2027 de LFI ?",o:["8,2 Md€","81,7 Md€","200 Md€","Aucune"],k:1,e:"Financées par 106,4 Md€ de nouvelles recettes."},
+{th:"eco",q:"Qui a popularisé « There is no alternative » ?",o:["Margaret Thatcher","Angela Merkel","Ronald Reagan","Tony Blair"],k:0,e:"La doctrine libérale reprise aujourd’hui à droite comme à l’extrême droite."},
+{th:"eco",q:"Quel président a la plus faible hausse de dette en euros depuis 1981 ?",o:["François Hollande, +349 Md€","Jacques Chirac","Nicolas Sarkozy","Emmanuel Macron"],k:0,e:"Macron détient le record en euros, Sarkozy celui d’accélération."},
+{th:"fic",q:"Selon l’Ifop, quelle part des Français souhaite un changement profond ?",o:["23 %","51 %","73 %","95 %"],k:2,e:"Leur première préoccupation : le pouvoir d’achat."},
+{th:"fic",q:"Depuis 2024, à quelle fréquence le RN vote-t-il avec le gouvernement (selon le kit) ?",o:["10 %","40 %","80 %","Jamais"],k:2,e:"Le plus souvent en faveur des plus riches."},
+{th:"mob",q:"Avant le 17 octobre, quelle part des 8 000 personnes gardées à vue étaient mineures ?",o:["12 %","45 %","86 %","100 %"],k:2,e:"Deux fois plus de gardes à vue que pendant tout le mouvement des Gilets jaunes."},
+{th:"mob",q:"Combien coûterait un plan d’urgence pour l’éducation selon Anne-Laure Delatte ?",o:["1,2 Md€","11,8 Md€","118 Md€","Rien"],k:1,e:"Le plan complet coûte 16 Md€, à comparer aux 70 Md€ débloqués en 2020 pour le Covid."},
+{th:"gau",q:"En quelle année les congés payés ont-ils été créés ?",o:["1905","1936","1968","1982"],k:1,e:"Par le Front populaire de Léon Blum : 2 semaines, et la semaine de 40 heures."},
+{th:"gau",q:"Qui a mis en place la Sécurité sociale à partir de 1946 ?",o:["Ambroise Croizat","Charles Pasqua","Valéry Giscard d’Estaing","Jacques Chirac"],k:0,e:"Ministre communiste du Travail, avec Pierre Laroque, dans l’esprit du programme du CNR."},
+{th:"gau",q:"Qui a défendu l’abolition de la peine de mort en 1981 ?",o:["Simone Veil","Robert Badinter","Michel Rocard","Lionel Jospin"],k:1,e:"Garde des Sceaux de François Mitterrand. Loi du 9 octobre 1981."},
+{th:"gau",q:"La retraite à 60 ans a été instaurée en…",o:["1945","1968","1982","2003"],k:2,e:"Avec la 5e semaine de congés payés et les 39 heures."},
+{th:"gau",q:"Qui a porté les lois sur les 35 heures ?",o:["Martine Aubry","Nicolas Sarkozy","Dominique de Villepin","Édouard Philippe"],k:0,e:"Gouvernement Jospin, 1998-2000. Environ 350 000 emplois selon la Dares."},
+{th:"gau",q:"Comment le RMI était-il financé à sa création en 1988 ?",o:["Par une hausse de la TVA","Notamment par la création de l’ISF","Par un emprunt","Par une baisse des retraites"],k:1,e:"Taxer les plus riches pour protéger les plus pauvres."},
+{th:"gau",q:"En quelle année le mariage pour tous a-t-il été voté ?",o:["1999","2007","2013","2020"],k:2,e:"Loi Taubira du 17 mai 2013."},
+{th:"gau",q:"La loi Veil sur l’IVG (1975) a été adoptée…",o:["À l’unanimité","Grâce aux voix de la gauche","Par référendum","Par ordonnance"],k:1,e:"Le gouvernement était de droite, mais une large part de sa majorité a voté contre."},
+{th:"gau",q:"Quel groupe a fait adopter en 2022 la première proposition d’inscrire l’IVG dans la Constitution ?",o:["LFI","RN","LR","Renaissance"],k:0,e:"L’inscription a été votée par le Congrès le 4 mars 2024."},
+{th:"gau",q:"Le PACS a été créé en…",o:["1981","1999","2013","2016"],k:1,e:"Sous le gouvernement Jospin, la même année que la CMU."}
+);
 const KEY="args2027v1";
 let S={known:{},again:{},best:null,rep:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
+const DESC={cards:"Lis la phrase entendue, réponds dans ta tête, puis retourne la carte.",quiz:"10 questions sur les chiffres et les faits. Choisis un thème ou mélange tout.",rep:"Une phrase entendue à table : choisis la réplique qui convainc sans rompre le lien.",frise:"Ce que la gauche a obtenu, date par date. Touche une étape pour revoir les faits."};
 let mode="cards",filt="all",deck=[],i=0;
 
 function stats(){$("sKnown").textContent=Object.keys(S.known).length+" / "+C.length;$("sBest").textContent=S.best==null?"–":S.best+" / 10";$("sRep").textContent=S.rep}
-const chipsDef=()=>[["all","Tout"],["eco",TH.eco],["fic",TH.fic],["mob",TH.mob]].concat(mode==="cards"?[["again","À revoir"]]:[]);
-function chips(){if(mode==="rep"){$("chips").innerHTML="";return}
+const chipsDef=()=>[["all","Tout"],["eco",TH.eco],["fic",TH.fic],["gau",TH.gau],["mob",TH.mob]].concat(mode==="cards"?[["again","À revoir"]]:[]);
+function chips(){if(mode==="rep"||mode==="frise"){$("chips").innerHTML="";return}
  if(mode!=="cards"&&filt==="again")filt="all";
  $("chips").innerHTML=chipsDef().map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filt}">${l}</button>`).join("")}
 function build(){deck=C.filter(c=>filt==="all"?true:filt==="again"?S.again[c.id]:c.th===filt);if(i>=deck.length)i=0}
 function card(){const f=$("flip");f.classList.remove("on");
  if(!deck.length){$("fAv").innerHTML=face(P[0]);$("fTag").textContent="Bravo";$("fQ").textContent="Aucune carte à revoir. Tout est maîtrisé !";$("fBack").innerHTML="";$("count").textContent="0 / 0";return}
  const c=deck[i];$("fAv").innerHTML=face(avOf(c.id));$("fTag").textContent=TH[c.th]+" · "+c.t;$("fQ").textContent=c.q;
- $("fBack").innerHTML=`<h3>En bref</h3><ul>${c.a.map(x=>`<li>${x}</li>`).join("")}</ul>`+(c.p?`<h3>La phrase à sortir</h3><blockquote>${c.p}</blockquote>`:"")+(c.c?`<h3>On pourra te répondre</h3><div class="contra">${c.c}</div>`:"");
+ $("fBack").innerHTML=`<h3>L’essentiel</h3><ul>${c.a.map(x=>`<li>${x}</li>`).join("")}</ul>`+(c.p?`<h3>La phrase à sortir</h3><blockquote>${c.p}</blockquote>`:"")+(c.c?`<h3>Et s’il ou elle te répond…</h3><div class="dlg"><p class="them">${c.c}</p><p class="me">${c.r}</p></div>`:"");
  $("fBack").scrollTop=0;$("count").textContent=(i+1)+" / "+deck.length;
  $("cStatus").textContent=S.known[c.id]?"Carte maîtrisée":S.again[c.id]?"Carte à revoir":""}
 function mark(k){const c=deck[i];if(!c)return;
@@ -327,8 +400,9 @@ function repAns(k){const r=R[rOrder[ri]];const x=r.o[k];
  $("rfb").innerHTML=`<div class="fb"><b>${x[1]?"Bien joué !":"Risqué…"}</b>${x[2]}</div><div class="ctrl"><button class="btn ok" id="rNext">Situation suivante</button></div>`;$("rNext").focus()}
 
 function setMode(m){mode=m;document.querySelectorAll("nav.modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
- $("pCards").hidden=m!=="cards";$("pQuiz").hidden=m!=="quiz";$("pRep").hidden=m!=="rep";chips();
- if(m==="cards"){build();card()}else if(m==="quiz")startQuiz();else startRep()}
+ $("pCards").hidden=m!=="cards";$("pQuiz").hidden=m!=="quiz";$("pRep").hidden=m!=="rep";$("pFrise").hidden=m!=="frise";$("mDesc").textContent=DESC[m];chips();
+ if(m==="cards"){build();card()}else if(m==="quiz")startQuiz();else if(m==="rep")startRep();else frise()}
+function frise(){$("frise").innerHTML=C.filter(c=>c.th==="gau").sort((a,b)=>a.y-b.y).map(c=>`<details class="fi"><summary><span class="yr">${c.t}</span><span><b>${c.n}</b><small>${c.s}</small></span></summary><ul>${c.a.map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("")}
 
 document.querySelector("nav.modes").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;chips();if(mode==="cards"){i=0;build();card()}else startQuiz()});
