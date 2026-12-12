@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes arguments 2027</title>
+<meta name="claude:search" content="Application de révision ludique pour mémoriser des arguments de campagne sur l’économie, la dette, les objections courantes et les mobilisations. On retourne des cartes, on répond à des quiz chiffrés et on s’entraîne à choisir la meilleure réplique face à des proches illustrés. Style doux et coloré, menthe, corail et jaune, avec des personnages autour d’une table.">
+<meta name="theme-color" content="#d6f0e8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arguments 2027">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#13201f);--ink:light-dark(#1c3533,#eef5f2);--soft:light-dark(#5b6f6c,#a9bcb8);--mint:light-dark(#d6f0e8,#17302d);--teal:#2a9d8f;--deep:#174e49;--coral:#ff7a5c;--sun:#ffd166;--card:light-dark(#fff,#1b2b2a);--line:light-dark(#efe4d8,#2b3e3c);--ok:#2a9d8f;--ko:#e76f51}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--mint);border-radius:0 0 40px 40px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 40px;align-items:center}
+header h1{font-size:clamp(38px,6vw,62px);color:light-dark(var(--deep),#eef5f2)}
+header p{margin:12px 0 0;max-width:46ch;font-size:17px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stat{background:var(--card);border-radius:20px;padding:10px 16px;min-width:118px;box-shadow:0 6px 18px -10px rgba(23,78,73,.35)}
+.stat b{display:block;font-size:28px;font-weight:900;line-height:1.1;color:var(--teal)}
+.stat:first-child b{color:var(--coral)}
+.stat span{font-size:13px;color:var(--soft)}
+.scene{width:100%;height:auto;display:block;max-height:340px}
+.bob{animation:bob 3.2s ease-in-out infinite}
+.bob.d1{animation-delay:-.8s}.bob.d2{animation-delay:-1.6s}.bob.d3{animation-delay:-2.4s}
+.float{animation:fl 4s ease-in-out infinite}.float.d1{animation-delay:-1.3s}.float.d2{animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes fl{50%{transform:translateY(-8px)}}
+nav.modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav.modes button{background:var(--card);border-radius:999px;padding:10px 20px;min-height:46px;font-weight:800;box-shadow:0 4px 12px -8px rgba(0,0,0,.4)}
+nav.modes button[aria-pressed=true]{background:var(--teal);color:#fff}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.scene{max-height:250px}}
+</style>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>Mes arguments 2027</h1>
+      <p>Retourne les cartes, teste-toi sur les chiffres, entraîne-toi à répondre avec le sourire. Pour parler à tes proches sans s’énerver.</p>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sKnown">0</b><span>cartes maîtrisées</span></div>
+        <div class="stat"><b id="sBest">–</b><span>meilleur quiz</span></div>
+        <div class="stat"><b id="sRep">0</b><span>bonnes répliques</span></div>
+      </div>
+      <nav class="modes" aria-label="Modes">
+        <button id="mCards" data-m="cards" aria-pressed="true">Cartes</button>
+        <button id="mQuiz" data-m="quiz" aria-pressed="false">Quiz</button>
+        <button id="mRep" data-m="rep" aria-pressed="false">Réplique express</button>
+      </nav>
+    </div>
+    <svg class="scene" id="scene" viewBox="0 0 560 360" role="img" aria-label="Quatre proches discutent autour d’une table"></svg>
+  </div>
+</header>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 18px;scrollbar-width:none}
+.chips button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1c3533}
+.panel[hidden]{display:none}
+.stage{perspective:1600px;max-width:760px;margin:0 auto}
+.flip{position:relative;height:clamp(420px,62vh,560px);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.2,1);cursor:pointer;border-radius:28px}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:clamp(22px,4vw,38px);display:flex;flex-direction:column;box-shadow:0 20px 40px -22px rgba(23,78,73,.45)}
+.front{background:var(--card);border:2px solid var(--line)}
+.ftop{display:flex;align-items:center;gap:12px}
+.av{width:64px;height:64px;flex:none;border-radius:50%;background:var(--mint)}
+.tag{background:var(--mint);color:light-dark(var(--deep),#d6f0e8);font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px}
+.say{margin:auto 0;background:light-dark(#fff3e9,#26332f);border-radius:26px 26px 26px 6px;padding:clamp(18px,3vw,28px)}
+.front h2{font-size:clamp(24px,4vw,38px);font-weight:800}
+.front .hint{color:var(--soft);font-size:14px;text-align:center}
+.back{background:var(--deep);color:#f0f7f4;transform:rotateY(180deg);overflow-y:auto}
+.back h3{font-size:15px;font-weight:900;color:var(--sun);margin:16px 0 6px}
+.back h3:first-child{margin-top:0}
+.back ul{margin:0;padding-left:20px}.back li{margin:5px 0}
+.back blockquote{margin:0;background:var(--coral);color:#fff;border-radius:20px 20px 20px 6px;padding:14px 18px;font-weight:700}
+.back .contra{background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;font-size:15px;color:#d7e6e1}
+.ctrl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:18px auto 0;max-width:760px}
+.btn{min-height:48px;padding:10px 20px;border-radius:999px;font-weight:800;border:2px solid var(--line);background:var(--card)}
+.btn.ko{background:light-dark(#ffe1d6,#4a2a22);border-color:transparent}
+.btn.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.round{width:48px;padding:0;font-size:22px}
+.count{font-weight:800;color:var(--soft);min-width:70px;text-align:center}
+.status{display:block;text-align:center;margin-top:10px;color:var(--soft);font-size:14px;min-height:22px}
+.note{max-width:760px;margin:26px auto 0;font-size:13px;color:var(--soft)}
+</style>
+<main class="band">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Thèmes"></div>
+
+    <section class="panel" id="pCards" aria-label="Cartes">
+      <div class="stage"><div class="flip" id="flip" tabindex="0" role="button" aria-label="Retourner la carte">
+        <div class="face front">
+          <div class="ftop"><svg class="av" id="fAv" viewBox="0 0 100 100" aria-hidden="true"></svg><span class="tag" id="fTag"></span></div>
+          <div class="say"><h2 id="fQ"></h2></div>
+          <span class="hint">Touche la carte pour voir quoi répondre</span>
+        </div>
+        <div class="face back" id="fBack"></div>
+      </div></div>
+      <div class="ctrl">
+        <button class="btn round" id="prev" aria-label="Carte précédente">‹</button>
+        <button class="btn ko" id="again">À revoir</button>
+        <span class="count" id="count"></span>
+        <button class="btn ok" id="know">Je maîtrise</button>
+        <button class="btn round" id="next" aria-label="Carte suivante">›</button>
+      </div>
+      <span class="status" id="cStatus"></span>
+      <div class="ctrl"><button class="btn" id="shuffle">Mélanger</button><button class="btn" id="reset">Remettre à zéro</button></div>
+    </section>
+
+<style>
+.qbox{max-width:760px;margin:0 auto;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(20px,4vw,36px)}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sun));border-radius:99px;transition:width .3s}
+.qbox h2{font-size:clamp(22px,3.4vw,32px);margin-bottom:18px;font-weight:800}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);border-radius:18px;padding:12px 16px;min-height:52px;background:var(--bg);font-size:16px;font-weight:700}
+.opt:hover:not([disabled]){border-color:var(--teal)}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--ko);border-color:var(--ko);color:#fff}
+.fb{margin-top:16px;padding:14px 16px;border-radius:18px;background:light-dark(#fff3d1,#2e2a18);font-size:15px}
+.fb b{display:block;margin-bottom:2px}
+.end{text-align:center}
+.end .big{font-size:clamp(64px,13vw,120px);font-weight:900;color:var(--coral);line-height:1}
+.who{font-size:14px;color:var(--soft);margin:0 0 16px}
+.scn{display:flex;gap:14px;align-items:flex-end;margin-bottom:6px}
+.scn .av{width:76px;height:76px}
+.bubble{flex:1;background:var(--coral);color:#fff;border-radius:24px 24px 24px 6px;padding:16px 20px;font-size:clamp(19px,2.8vw,24px);font-weight:800}
+.ropt{border-radius:22px 22px 6px 22px}
+</style>
+    <section class="panel" id="pQuiz" aria-label="Quiz" hidden><div class="qbox" id="quiz"></div></section>
+    <section class="panel" id="pRep" aria-label="Réplique express" hidden><div class="qbox" id="rep"></div></section>
+
+    <p class="note">Fiches de révision tirées d’un kit militant. Chiffres vérifiés en décembre 2026 : dette publique fin juin 2026 (Insee), contre-budget du RN du 6 octobre 2026, étude du Conseil d’analyse économique sur l’exil fiscal. Les encadrés « On pourra te répondre » t’aident à anticiper les objections.</p>
+  </div>
+</main>
+
+<script>
+{
+const TH={eco:"Économie & dette",fic:"Fiches objections",mob:"Mobilisations"};
+const C=[
+{id:"e1",th:"eco",t:"Idée reçue 1",q:"« La gauche ne sait pas gérer l’argent, on n’a plus les moyens ! »",a:["La dette a surtout été creusée par la droite et le centre : sous Macron, environ +1 300 Md€ (de 2 281 Md€ mi-2017 à 3 595 Md€ mi-2026, Insee). Sarkozy détient le record d’accélération (+26 points de PIB en 5 ans).","Hollande : plus faible hausse en euros depuis 1981 (+349 Md€). Jospin (1997-2002) : seul gouvernement depuis 1974 à faire baisser le ratio dette/PIB.","Cause : pas les dépenses sociales, mais les baisses d’impôts (ISF supprimé, flat tax, impôts de production). On « affame la bête » (Anne-Laure Delatte).","La dette a aussi explosé aux États-Unis et au Royaume-Uni, pays bien moins protecteurs."],p:"« Sous Macron, la dette a pris plus de 1 000 milliards. Pas à cause des aides sociales : parce qu’on a supprimé des impôts aux plus riches et distribué des milliards aux grandes entreprises sans contreparties. »",c:"Le Covid et la crise de l’énergie expliquent une part de la hausse (le kit dit : moins de la moitié pour le Covid). En part du PIB, la hausse sous Macron est d’environ 18 points."},
+{id:"e2",th:"eco",t:"Idée reçue 2",q:"« On laisse une dette colossale à nos enfants ! »",a:["Un État ne meurt jamais : il ne rembourse pas le capital, il réemprunte à l’échéance (la dette « se roule »).","Ce qui compte, c’est la charge des intérêts rapportée à la richesse produite. Elle pesait plus dans les années 1980-1990.","Nos enfants héritent aussi d’un patrimoine : écoles, hôpitaux, transports.","La vraie dette envers eux : la dette écologique et des services publics délabrés."],p:"« Bien gérer pour les générations futures, c’est contenir la charge des intérêts et entretenir le capital public, plutôt que leur laisser des services délabrés qui coûteront bien plus cher demain. »",c:"Avec la remontée des taux, la charge d’intérêts grimpe vite : le kit lui-même reconnaît qu’il faut maîtriser le déficit."},
+{id:"e3",th:"eco",t:"Idée reçue 3",q:"« Il faut rembourser les 3 500 milliards et couper dans les services publics. »",a:["Rembourser toute la dette prendrait environ 140 ans, même sans aucun déficit. Toutes les grandes économies font rouler leur dette.","Couper dans les dépenses = cercle vicieux : moins d’activité, plus de chômage, moins de recettes.","Dégrader l’école ou l’hôpital prépare souvent leur privatisation.","LFI vise une dette sous 100 % du PIB et un déficit en baisse : relance par l’investissement + nouvelles recettes (superprofits, ISF, fin des niches inefficaces)."],p:"« Sabrer dans les services publics freine l’activité et réduit les recettes. Une gestion sérieuse soutient l’activité et fait davantage contribuer les plus riches et les grandes entreprises. »",c:"On te dira que personne ne veut tout rembourser, seulement stabiliser la dette, et que ça passe aussi par la maîtrise des dépenses."},
+{id:"e4",th:"eco",t:"Idée reçue 4",q:"« Geler la dette détenue par la BCE, c’est du délire ! »",a:["Environ 18 à 19 % de notre dette (400 à 470 Md€) est détenue par la Banque de France pour la BCE.","Poche droite, poche gauche : l’État paie des intérêts à la Banque de France… qui lui reverse ses bénéfices.","Proposition : négocier en Europe pour la transformer en dette perpétuelle à taux zéro. Résultat : dette sous 100 % du PIB.","Plus d’une centaine d’économistes (dont Piketty) ont signé un appel en ce sens ; l’Italie, l’Espagne, la Grèce, la Belgique ont les mêmes contraintes."],p:"« Mettre au frigo la part détenue par la BCE, c’est une question de souveraineté. Dire qu’on ne peut pas négocier avec l’UE, c’est reconnaître qu’on renonce à peser. »",c:"Les traités interdisent le financement monétaire des États : il faudrait l’accord de partenaires, dont l’Allemagne, très réticente."},
+{id:"e5",th:"eco",t:"Idée reçue 5",q:"« Taxer les ultra-riches fait fuir les investisseurs et détruit l’emploi. »",a:["Le ruissellement est un mythe : dividendes records, mais l’investissement des grands groupes stagne et l’industrie est tombée à environ 9 % du PIB.","L’investissement public (recherche, infrastructures, éducation) rend possible une grande partie de la richesse privée.","LFI n’abolit ni la propriété ni l’entreprise privée : écarts de salaires de 1 à 20, héritage plafonné à 12 M€, autoroutes renationalisées, salaires revalorisés.","Les départs liés à l’impôt restent marginaux : environ 0,2 % des foyers les plus riches par an (Conseil d’analyse économique)."],p:"« Une économie solide, ce sont des entreprises qui investissent, des salariés qui consomment et des services publics qui marchent. Le vrai gaspillage, ce sont les aides publiques sans contrepartie. »",c:"On te citera des pays où baisser l’impôt sur les sociétés a attiré des investissements étrangers."},
+{id:"e6",th:"eco",t:"Idée reçue 6",q:"« Le programme n’est même pas chiffré sur 5 ans ! »",a:["Un contre-budget 2027 est déjà publié : 81,7 Md€ de dépenses d’urgence, 106,4 Md€ de nouvelles recettes.","Résultat : déficit réduit d’environ 25 Md€ dès la première année.","Le chiffrage sur 5 ans arrive début 2027, une fois le budget du gouvernement voté : plus sérieux de partir des comptes réels.","D’autres candidats affichent des objectifs d’économies encore moins détaillés."],p:"« Il y a déjà un budget 2027 concret qui finance les urgences tout en réduisant le déficit de 25 milliards. Qui en a fait autant ? »",c:"Les recettes attendues sur les hauts patrimoines sont jugées incertaines par certains économistes (optimisation, départs)."},
+{id:"e7",th:"eco",t:"Idée reçue 7",q:"« Vous voulez tout changer, et la France ne peut pas changer le monde seule. »",a:["Un programme est un moteur, pas une liste de courses : les mesures se renforcent entre elles.","Hausse des bas salaires → consommation → commerces et PME tournent → plus d’impôts et de cotisations.","Investir aujourd’hui (isolation, prévention) fait économiser demain.","La France a un grand marché intérieur, sa fiscalité, ses leviers d’investissement, et peut peser en Europe avec d’autres pays."],p:"« Un budget cohérent combine ses mesures pour qu’elles se renforcent. Pas besoin de s’isoler : il suffit d’activer nos leviers et de peser en Europe. »",c:"On te dira qu’une hausse rapide du SMIC peut peser sur les petites entreprises et la compétitivité."},
+{id:"e8",th:"eco",t:"Idée reçue 8",q:"« On a le record du monde des impôts, on étouffe ! »",a:["Une grande partie des « dépenses publiques » françaises, ce sont nos retraites et notre Sécurité sociale : du salaire mis en commun.","Aux États-Unis, ces sommes sont payées de sa poche : assurance santé privée, fonds de pension, université.","Au final, les familles françaises paient bien moins cher pour se soigner et éduquer leurs enfants."],p:"« Nos impôts ne disparaissent pas : ils paient l’école, l’hôpital et les retraites. Les baisser, c’est laisser chaque famille seule face aux assurances privées. »",c:"Même en tenant compte de ça, la France reste parmi les pays aux prélèvements les plus élevés de l’OCDE."},
+{id:"f1",th:"fic",t:"Objection technique",q:"« Mélenchon, c’est la faillite assurée. »",a:["La dette a déjà explosé sous Macron (+1 300 Md€), par baisse des recettes, pas hausse des dépenses.","L’austérité augmente la dette : en Grèce ou en Espagne, moins de croissance = moins de recettes.","La relance (salaires, investissement, réindustrialisation) a stabilisé la dette en Espagne récemment.","En face, le RN annonce 140 Md€ d’économies nettes d’ici 2032, avec des coupes notamment dans le social."],p:"« Austérité = moins de croissance = moins de recettes = plus de dette. Relance = plus de croissance = plus de recettes = moins de dette. »"},
+{id:"f2",th:"fic",t:"Objection technique",q:"« Si on taxe les riches, ils partent et arrêtent de créer des emplois. »",a:["Aux États-Unis après-guerre, le taux marginal sur les plus hauts revenus dépassait 90 %, en plein boom économique.","Exil fiscal : l’exception. Selon le Conseil d’analyse économique (2025), environ 0,2 % des foyers du top 1 % partent chaque année. La hausse d’impôts de 2013 n’a ajouté que 0,04 à 0,09 point de départs, au pire environ 350 ménages.","Un nouvel ISF de 4 Md€ réduirait le chiffre d’affaires national d’à peine 0,03 %.","On peut le limiter : continuer à prélever l’impôt selon la durée de résidence passée en France."],p:"« On ne se demande jamais si une mère seule va quitter la France quand on coupe ses aides. Les plus riches auraient-ils un droit de veto ? »"},
+{id:"f3",th:"fic",t:"Objection technique",q:"« Mélenchon, c’est la sortie de l’UE. »",a:["Le programme ne propose ni sortie de l’UE ni sortie de l’euro, même en plan B.","Objectif : non-régression sociale et écologique, droit d’objection sur certains traités de libre-échange.","2e économie de l’UE, la France a un vrai pouvoir de négociation (Thatcher a bien obtenu son rabais)."],p:"« Mélenchon ne veut pas sortir de l’Europe, il veut la changer. Et ça se négocie dur. »"},
+{id:"f4",th:"fic",t:"Objection technique",q:"« Il veut sortir du nucléaire, c’est irresponsable ! »",a:["Aucune fermeture de réacteur pendant le mandat, ni avant 2038 au plus tôt.","Seule décision : stopper les nouveaux EPR, très coûteux et pas avant une décennie.","Priorité : sortir des énergies fossiles d’ici 2050 (renouvelables, sobriété, efficacité)."],p:"« Concrètement, on sort du fossile et on investit dans le renouvelable, sans décision brutale sur le nucléaire. »"},
+{id:"f5",th:"fic",t:"Objection morale",q:"« Mélenchon et Le Pen, c’est pareil, deux extrêmes. »",a:["Ce qui compte : les valeurs, et qui défend la démocratie et les libertés.","Le RN prône la préférence nationale (rupture d’égalité devant la loi) ; un de ses fondateurs, Pierre Bousquet, était un ancien Waffen-SS.","LFI : VIe République parlementaire, partage des richesses, bifurcation écologique. Sur l’économie, un esprit proche du programme Mitterrand de 1981."],p:"« Il n’y a pas si longtemps, on faisait tous barrage à l’extrême droite. Est-ce Le Pen qui a changé… ou l’époque ? »"},
+{id:"f6",th:"fic",t:"Objection morale",q:"« LFI est anti-flic, ils ne prennent pas la sécurité au sérieux. »",a:["Une police efficace est une police républicaine, qui a la confiance de la population.","Propositions : autorité de contrôle indépendante, police de proximité, priorité au crime organisé et au blanchiment.","Programme avancé sur les violences faites aux femmes et aux enfants."],p:"« Ce n’est pas contre la police, c’est pour une police en laquelle tout le monde peut avoir confiance. »"},
+{id:"f7",th:"fic",t:"Objection morale",q:"« Mélenchon est contre la laïcité. »",a:["Il défend la loi de 1905 et veut même l’étendre à l’Alsace-Moselle (fin du Concordat).","La laïcité impose la neutralité des services publics, pas de l’espace public.","Le vrai abandon : le deux poids deux mesures entre les religions."],p:"« La laïcité, c’est l’égalité de traitement des cultes, des croyants et des non-croyants. »"},
+{id:"f8",th:"fic",t:"Objection morale",q:"« Il est trop agressif, sa personnalité me dérange. »",a:["On ne te demande pas de partir en vacances avec lui !","L’image médiatique n’est pas la réalité : il parle fort en meeting, mais sait débattre longuement et calmement.","Une présidentielle, c’est un choix de politiques qui touchent ton quotidien."],p:"« Tu préfères un président qu’on te dit agressif et un salaire qui augmente, ou un président qu’on te dit sympa et deux ans de travail en plus ? »"},
+{id:"f9",th:"fic",t:"Objection morale",q:"« LFI est toujours dans le conflit, il faut apaiser. »",a:["S’opposer à une mesure, en proposer d’autres (IVG dans la Constitution) : le rôle normal d’une opposition.","86 % des Français soutiennent une taxe sur les plus grandes fortunes (taxe Zucman).","Selon l’Ifop, 73 % des Français veulent un changement profond."],p:"« LFI n’a pas créé la colère. Réduire les inégalités, c’est justement ce qui apaise. »"},
+{id:"f10",th:"fic",t:"Objection morale",q:"« LFI n’est pas un parti démocratique. »",a:["C’est vrai, la direction pèse lourd : on peut trouver ça trop vertical.","Mais militantisme et programme sont décentralisés et ouverts aux non-encartés, experts et associations.","Éducation populaire : aller chercher les abstentionnistes, c’est revivifier la démocratie."],p:"« Tout n’est pas parfait, mais la démocratie, c’est aussi le lien avec la société civile, et là LFI écoute plus que beaucoup. »"},
+{id:"f11",th:"fic",t:"Objection morale",q:"« Mélenchon soutient les violences en manif. »",a:["Il s’est prononcé contre à de nombreuses reprises : « la bonne manif, c’est celle où tu peux amener ta grand-mère ».","Soutenir des revendications n’est pas créer, diriger ou cautionner les débordements.","Il défend une doctrine de désescalade pour garantir le droit de manifester."],p:"« Qui a intérêt à faire croire que LFI propage la violence : un parti qui veut gagner une élection, ou un gouvernement en difficulté ? »"},
+{id:"f12",th:"fic",t:"Objection morale",q:"« Sortir de l’OTAN mettrait la France en danger. »",a:["Objectif : non-alignement, n’être inféodé ni aux États-Unis, ni à la Chine, ni à la Russie.","Position classique : De Gaulle avait quitté le commandement intégré, retour décidé par Sarkozy en 2009.","Alternative : une défense européenne pour protéger les peuples européens."],p:"« Ce qui nous mettrait en danger, c’est de nous aligner sur Trump. »"},
+{id:"f13",th:"fic",t:"Objection morale",q:"« Mélenchon est pro-Poutine, il lâche l’Ukraine. »",a:["Il a condamné l’invasion dès le premier jour.","Position officielle : maintenir l’aide à l’Ukraine jusqu’à la fin de l’agression.","Sortie diplomatique conditionnée au retrait des troupes russes, avec garanties de sécurité et vote des Ukrainiens."],p:"« Proposer une sortie diplomatique après 4 ans de guerre, avec soutien militaire continu, ce n’est pas soutenir Poutine. »"},
+{id:"f14",th:"fic",t:"Objection morale",q:"« Mélenchon est antisémite. »",a:["Une accusation de cette gravité exige des faits solides : lesquels ?","Lutter contre l’antisémitisme et tous les racismes est non négociable, y compris dans son propre camp.","Le programme prévoit un plan interministériel, plus de moyens pour la justice, de l’éducation à l’école.","Ne pas banaliser le RN : le FN a été cofondé en 1972 notamment par Pierre Bousquet, ancien Waffen-SS.","Jordan Bardella : Mediapart puis Le Monde lui attribuent des écrits antisémites de 2013. Il conteste et a porté plainte en diffamation. Il a aussi travaillé pour Jean-François Jalkh, mis en cause pour des propos négationnistes.","Caroline Parmentier a longtemps écrit dans Présent, journal d’extrême droite antisémite. Frédéric Boccaletti a vendu des écrits négationnistes dans sa librairie."],c:"Bardella nie être l’auteur des messages. Et on te rappellera que Marine Le Pen a exclu son père et reconnu la responsabilité de l’État dans la rafle du Vel d’Hiv.",p:"« Combattre tous les racismes, sans hiérarchie ni exception, et d’abord empêcher l’arrivée au pouvoir d’un parti fondé notamment par d’anciens nazis. »"},
+{id:"f15",th:"fic",t:"Objection défaitiste",q:"« Mélenchon, c’est la défaite assurée contre le RN. »",a:["Balladur, Delors, Fillon étaient donnés gagnants quelques mois avant…","Il est le mieux placé à gauche pour atteindre le second tour.","Législatives 2024 : les duels LFI-RN ont été gagnés à plus de 52 %.","Les Français veulent un changement profond et parlent d’abord de pouvoir d’achat."],p:"« Au premier tour, on choisit. Au second, on élimine : et depuis 10 ans, les électeurs font barrage au RN. »"},
+{id:"f16",th:"fic",t:"Objection défaitiste",q:"« Mélenchon, c’est la division de la gauche. »",a:["LFI a déjà fait deux coalitions : la NUPES (2022) et le NFP (2024).","L’expression « gauches irréconciliables » vient de Manuel Valls.","La campagne rassemble au-delà de LFI : Génération.s, députés communistes, peut-être les Écologistes."],p:"« Ce qui diviserait la gauche, ce serait de casser la dynamique à quelques mois de l’élection. »"},
+{id:"m1",th:"mob",t:"Mobilisations",q:"« On ne sait même plus pourquoi les gens sont dans la rue. »",a:["Revendications claires : meilleures conditions d’études, salaires qui permettent de vivre, services publics, partage des richesses.","Elles sont soutenues par une large majorité de Français.","Les 10 mesures du mouvement lycéen et étudiant sont publiques."]},
+{id:"m2",th:"mob",t:"Mobilisations",q:"« Il y a eu beaucoup de violences de la part des manifestants. »",a:["Les dégradations sont le fait d’une ultra-minorité sur près d’un million de manifestants.","Acrimed : JT de France 2, 75 % du temps aux « violences », 8 % aux revendications lycéennes.","Les violences contre les manifestants, elles, sont peu montrées."],p:"« Moi aussi je n’ai vu que des images de casse, et ça m’énerve parce que j’y étais et ce n’est pas ce que j’ai vécu. »"},
+{id:"m3",th:"mob",t:"Mobilisations",q:"« Toutes ces vitrines cassées, c’est traumatisant. »",a:["Oui, c’est dur pour un commerçant, il faut soutenir les indépendants.","Mais une vitrine se répare, pas un œil perdu.","Selon les chiffres avancés, 75 % des commerces touchés sont de grandes enseignes assurées."]},
+{id:"m4",th:"mob",t:"Mobilisations",q:"« Il y a quand même une mairie qui a brûlé ! »",a:["Oui, c’est choquant : personne ne s’en réjouit.","C’est l’acte d’un individu, pas des centaines de milliers d’autres manifestants.","Interdictions de manifester, propositions de dissoudre des partis : des atteintes à la République plus graves et moins réversibles."]},
+{id:"m5",th:"mob",t:"Mobilisations",q:"« Si on interdit les manifs, c’est qu’elles sont dangereuses. »",a:["Manifester est une liberté fondamentale : l’autorisation est la règle, l’interdiction l’exception (Conseil d’État).","Au 20 octobre, le Défenseur des droits avait reçu 46 saisines visant les forces de l’ordre.","Le vrai danger : laisser une crise sociale sans réponse."]},
+{id:"m6",th:"mob",t:"Mobilisations",q:"« Des milliers de délinquants ont été arrêtés. »",a:["Avant le 17 octobre, 86 % des 8 000 personnes placées en garde à vue étaient des mineurs.","Des avocats dénoncent des conditions de garde à vue jamais vues.","Une justice perçue comme disproportionnée abîme la confiance dans les institutions."]},
+{id:"m7",th:"mob",t:"Mobilisations",q:"« J’ai peur d’aller manifester… »",a:["C’est normal, et beaucoup avaient peur aussi.","Jamais seul : avec des proches, un groupe, près des fanfares.","Et si tu n’y vas pas, il y a plein d’autres façons d’aider : groupes locaux, phoning, conversations."]},
+{id:"m8",th:"mob",t:"Mobilisations",q:"« Il y a vraiment des solutions ? »",a:["Plan d’urgence de 16 Md€ : éducation (11,8 Md€), chèque énergie triplé (3,4 Md€), 100 produits à prix coûtant (0 €), hausse du SMIC (1 Md€).","Financé par une taxe sur les héritages de plus de 4 M€ et une surtaxe des entreprises à plus de 1,5 Md€ de chiffre d’affaires.","Pour comparer : 70 Md€ débloqués en 2020 pour le Covid."]},
+{id:"m9",th:"mob",t:"Mobilisations",q:"« C’est LFI qui est derrière le mouvement. »",a:["Le mouvement part de Mayotte fin août, puis de lycées de Guyane et de métropole en septembre.","Les premiers députés LFI le relaient le 21 septembre, après son lancement national.","Soutenir une mobilisation, c’est le rôle normal d’une opposition."]}
+];
+const Q=[
+{th:"eco",q:"De combien la dette a-t-elle augmenté depuis l’arrivée d’Emmanuel Macron (chiffre du kit) ?",o:["+349 Md€","Environ +1 300 Md€","+620 Md€","+2 100 Md€"],k:1,e:"De 2 281 Md€ (mi-2017) à 3 595 Md€ (mi-2026) selon l’Insee : record en euros. +349 Md€, c’est Hollande."},
+{th:"eco",q:"Quel gouvernement est le seul depuis 1974 à avoir fait baisser le ratio dette/PIB sur une législature ?",o:["Juppé","Fillon","Jospin","Raffarin"],k:2,e:"Le gouvernement Jospin, 1997-2002."},
+{th:"eco",q:"Qui détient le record d’accélération de la dette (+26 points de PIB en 5 ans) ?",o:["Nicolas Sarkozy","François Hollande","Jacques Chirac","Emmanuel Macron"],k:0,e:"Sarkozy, avec la crise financière de 2008 en toile de fond."},
+{th:"eco",q:"Quelle part de la dette française est détenue par la Banque de France pour la BCE ?",o:["Environ 5 %","Environ 18 à 19 %","Environ 40 %","Plus de 60 %"],k:1,e:"Soit 400 à 470 Md€ : la cible de la proposition de « mise au frigo »."},
+{th:"eco",q:"Combien de temps faudrait-il pour rembourser toute la dette, même sans aucun déficit ?",o:["Environ 15 ans","Environ 40 ans","Environ 140 ans","C’est impossible à estimer"],k:2,e:"D’où l’absurdité de promettre de « tout rembourser »."},
+{th:"eco",q:"Dette publique fin juin 2026 selon l’Insee ?",o:["2 900 Md€, 98 % du PIB","3 200 Md€, 108 % du PIB","3 595 Md€, 119 % du PIB","4 100 Md€, 130 % du PIB"],k:2,e:"Le kit cite 3 536 Md€ (117 %), le chiffre de fin mars. Le plus récent : 3 595,5 Md€."},
+{th:"eco",q:"De combien le contre-budget 2027 de LFI réduit-il le déficit ?",o:["5 Md€","Environ 25 Md€","60 Md€","Il l’augmente"],k:1,e:"81,7 Md€ de dépenses d’urgence, 106,4 Md€ de nouvelles recettes."},
+{th:"eco",q:"Qui a parlé d’« affamer la bête » pour décrire les baisses d’impôts qui creusent le déficit ?",o:["Thomas Piketty","Anne-Laure Delatte","Gabriel Zucman","Thomas Porcher"],k:1,e:"Économiste au CNRS. Porcher, lui, rappelle que la dette a aussi explosé aux États-Unis."},
+{th:"eco",q:"À combien L’Avenir en commun plafonne-t-il l’héritage ?",o:["1 M€","4 M€","12 M€","50 M€"],k:2,e:"Au-delà, le montant revient à la collectivité."},
+{th:"eco",q:"Quel écart de salaires maximum propose le programme dans une entreprise ?",o:["De 1 à 5","De 1 à 20","De 1 à 100","Aucun encadrement"],k:1,e:"Encadrer les écarts de 1 à 20."},
+{th:"eco",q:"Le plan d’urgence de 16 Md€ est financé par…",o:["Une hausse de la TVA","Une taxe sur les héritages de plus de 4 M€ et une surtaxe des très grandes entreprises","La suppression des APL","Un nouvel emprunt"],k:1,e:"Deux mesures ciblées, qui ne touchent pas les ménages ordinaires."},
+{th:"eco",q:"Quelle part du PIB pèse aujourd’hui l’industrie en France ?",o:["Environ 9 %","Environ 20 %","Environ 30 %","Environ 3 %"],k:0,e:"Signe que l’argent du « ruissellement » n’est pas allé dans l’économie réelle."},
+{th:"fic",q:"Selon le Conseil d’analyse économique, quelle part des foyers les plus riches quitte la France chaque année ?",o:["Environ 0,2 %","Environ 5 %","Environ 15 %","Un sur deux"],k:0,e:"Et la hausse d’impôts de 2013 n’a ajouté que 0,04 à 0,09 point de départs."},
+{th:"fic",q:"Combien d’économies nettes le RN annonce-t-il d’ici 2032 ?",o:["40 Md€","90 Md€","140 Md€","300 Md€"],k:2,e:"Présenté le 6 octobre 2026. Le kit cite aussi 125 Md€ : c’était l’ancien chiffre."},
+{th:"fic",q:"Qui était Pierre Bousquet ?",o:["Un ancien Waffen-SS, cofondateur du FN","Un ministre de De Gaulle","Un économiste de l’OFCE","Un fondateur du PS"],k:0,e:"Il fut le premier trésorier du Front national, fondé en 1972."},
+{th:"fic",q:"Après-guerre aux États-Unis, le taux marginal sur les plus hauts revenus était…",o:["Inférieur à 30 %","Autour de 50 %","Supérieur à 90 %","Nul"],k:2,e:"En pleine période de boom de la première économie mondiale."},
+{th:"fic",q:"Selon le programme, quand le premier réacteur nucléaire pourrait-il fermer ?",o:["Dès 2027","Pendant le mandat","Pas avant 2038 au plus tôt","Jamais"],k:2,e:"Seuls les nouveaux EPR sont arrêtés."},
+{th:"fic",q:"Qui a remis la France dans le commandement intégré de l’OTAN ?",o:["De Gaulle","Mitterrand","Sarkozy","Hollande"],k:2,e:"En 2009. De Gaulle en était sorti en 1966."},
+{th:"fic",q:"Aux législatives 2024, à quel niveau les duels LFI-RN ont-ils été gagnés ?",o:["Moins de 40 %","Plus de 52 %","Exactement 50 %","Plus de 70 %"],k:1,e:"Les reports de voix font barrage au RN, y compris face à LFI."},
+{th:"fic",q:"Qui a inventé l’expression « gauches irréconciliables » ?",o:["Jean-Luc Mélenchon","Manuel Valls","François Hollande","Raphaël Glucksmann"],k:1,e:"C’est plutôt l’aile sociale-libérale qui refuse les coalitions."},
+{th:"fic",q:"Que propose LFI pour le Concordat d’Alsace-Moselle ?",o:["Le garder","L’étendre à toute la France","Y mettre fin en appliquant la loi de 1905","Un référendum local"],k:2,e:"La preuve d’un attachement fort à la laïcité."},
+{th:"fic",q:"Quelle part des Français soutient une taxe sur les plus grandes fortunes (taxe Zucman) selon le kit ?",o:["36 %","52 %","86 %","95 %"],k:2,e:"Une mesure qui peut faire consensus."},
+{th:"mob",q:"Selon Acrimed, quelle part du temps des JT de France 2 a porté sur les « violences » ?",o:["25 %","50 %","75 %","95 %"],k:2,e:"Contre seulement 8 % pour les revendications lycéennes."},
+{th:"mob",q:"Combien coûterait l’obligation de vendre 100 produits à prix coûtant ?",o:["0 € pour l’État","1 Md€","3,4 Md€","11,8 Md€"],k:0,e:"C’est la grande distribution qui porte la mesure."},
+{th:"mob",q:"Où le mouvement lycéen a-t-il démarré ?",o:["À Paris","À Mayotte","À Marseille","À Lyon"],k:1,e:"Fin août, bien avant que des députés LFI ne le relaient (21 septembre)."}
+];
+const R=[
+{a:1,w:"Ton oncle, au repas de famille",s:"« La dette, c’est la faute des assistés. »",o:[
+["Tu répètes ce que tu entends sur les chaînes d’info, renseigne-toi.",0,"Ça le braque. Tu gagnes la phrase, tu perds la conversation."],
+["Sous Macron, la dette a pris plus de 1 300 milliards. Ce ne sont pas les aides sociales : ce sont les baisses d’impôts pour les plus riches. Tu savais ?",1,"Un chiffre, une cause, une question ouverte : il peut réfléchir sans perdre la face."],
+["En fait tout dépend de l’écart entre taux d’intérêt et croissance nominale…",0,"Trop technique : tu t’enfermes dans un débat de comptables."]]},
+{a:0,w:"Une collègue, à la pause",s:"« Mélenchon, sa personnalité me dérange. »",o:[
+["Tu n’as rien compris, c’est la propagande des médias.",0,"Tu invalides son ressenti : elle n’écoutera plus rien."],
+["Alors vote Le Pen, tant que tu y es.",0,"Provocation inutile, et le lien en prend un coup."],
+["Je comprends. Mais tu ne pars pas en vacances avec lui : la vraie question, c’est ton salaire et ta retraite.",1,"Tu reconnais son ressenti, puis tu ramènes au concret."]]},
+{a:3,w:"Ton beau-frère, sûr de lui",s:"« Leur programme n’est même pas chiffré. »",o:[
+["Si : il y a déjà un budget 2027 qui finance les urgences et réduit le déficit d’environ 25 milliards. Les autres candidats ont fait pareil ?",1,"Un fait précis, puis tu retournes l’exigence vers les autres."],
+["Personne ne chiffre jamais rien, c’est du pipeau partout.",0,"Tu confirmes son idée au lieu de la corriger."],
+["Les chiffres, de toute façon, on leur fait dire ce qu’on veut.",0,"Tu sembles fuir la question."]]},
+{a:6,w:"Une amie centriste",s:"« Si on taxe les riches, ils partent. »",o:[
+["Tant mieux, bon débarras !",0,"Ça confirme la caricature qu’elle a de la gauche."],
+["Les études montrent que les départs restent marginaux. Et on ne se demande jamais si une mère seule va partir quand on coupe ses aides…",1,"Les faits, puis une question de justice qui fait réfléchir."],
+["Tu défends les milliardaires maintenant ?",0,"Attaque personnelle : elle se ferme."]]},
+{a:5,w:"Ton voisin",s:"« Mélenchon et Le Pen, c’est pareil, deux extrêmes. »",o:[
+["Regarde les valeurs : l’un veut la préférence nationale, l’autre une VIe République et le partage des richesses. Il n’y a pas si longtemps, on faisait tous barrage à l’extrême droite.",1,"Tu recentres sur le fond, et tu invites à se rappeler le front républicain."],
+["C’est n’importe quoi, tu es d’extrême droite ou quoi ?",0,"L’accusation clôt la discussion."],
+["Bon, chacun ses opinions.",0,"Tu abandonnes alors qu’il y avait un vrai argument à donner."]]},
+{a:4,w:"Ta cousine, découragée",s:"« De toute façon, il perdra contre le RN. »",o:[
+["Balladur et Fillon étaient donnés gagnants aussi. Et en 2024, les duels LFI-RN ont été gagnés à plus de 52 %.",1,"Histoire + chiffre : tu redonnes de l’espoir sans promettre."],
+["Les sondages sont tous truqués.",0,"Affirmation invérifiable, elle n’y croira pas."],
+["Tu as raison, c’est foutu.",0,"Le défaitisme se nourrit de lui-même."]]},
+{a:7,w:"Une amie, après une heure de débat",s:"« On ne sera jamais d’accord sur l’économie. »",o:[
+["Si tu ne vois pas que l’austérité tue l’économie, je ne peux rien pour toi.",0,"Tu romps le lien pour avoir le dernier mot."],
+["On n’est pas obligés d’être d’accord sur tout. Tu peux au moins reconnaître que c’est un projet sérieux et cohérent ?",1,"C’est l’accord minimal : un vrai pas vers le second tour."],
+["Encore un dernier chiffre et je te convaincs…",0,"Le débat s’embourbe : celui qui parle comptabilité paraît toujours plus sérieux."]]},
+{a:2,w:"Ta tante, inquiète",s:"« J’ai peur d’aller manifester. »",o:[
+["C’est normal. On peut y aller ensemble, avec un groupe. Et si tu ne le sens pas, il y a plein d’autres façons d’aider.",1,"Empathie, solution concrète, porte de sortie."],
+["Il ne faut pas avoir peur, c’est ridicule.",0,"Nier sa peur ne la fait pas disparaître."],
+["Reste chez toi alors.",0,"Tu perds une alliée potentielle."]]}
+];
+
+const P=[
+{s:"#5a3420",h:"afro",c:"#1d1412",t:"#ff7a5c"},
+{s:"#b7794f",h:"curly",c:"#1f1a17",t:"#2a9d8f",b:1},
+{s:"#f2cba8",h:"bun",c:"#b9b3ad",t:"#ffd166",g:1},
+{s:"#e9b98f",h:"short",c:"#7a4b2a",t:"#6c8cd5"},
+{s:"#c88a5e",h:"long",c:"#2b1d17",t:"#e85d8a"},
+{s:"#3e2418",h:"short",c:"#120c0a",t:"#ffd166",g:1},
+{s:"#f6d2b5",h:"long",c:"#b5532e",t:"#2a9d8f"},
+{s:"#a8704a",h:"curly",c:"#2a1c15",t:"#6c8cd5"}
+];
+function face(p){let h="";
+ if(p.h==="afro")h+=`<circle cx="50" cy="44" r="33" fill="${p.c}"/>`;
+ if(p.h==="long")h+=`<rect x="22" y="34" width="56" height="56" rx="22" fill="${p.c}"/>`;
+ h+=`<path d="M12 100Q12 78 50 75Q88 78 88 100Z" fill="${p.t}"/><rect x="43" y="66" width="14" height="12" rx="5" fill="${p.s}"/><circle cx="50" cy="52" r="25" fill="${p.s}"/>`;
+ if(p.h!=="afro")h+=`<path d="M24 52Q22 24 50 24Q78 24 76 52Q72 36 52 36Q34 36 24 52Z" fill="${p.c}"/>`;
+ if(p.h==="curly")h+=[[28,38],[36,29],[47,25],[58,26],[68,31],[74,41]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${p.c}"/>`).join("");
+ if(p.h==="bun")h+=`<circle cx="50" cy="20" r="10" fill="${p.c}"/>`;
+ if(p.b)h+=`<path d="M27 54Q29 80 50 81Q71 80 73 54Q67 69 50 69Q33 69 27 54Z" fill="${p.c}"/>`;
+ h+=`<circle cx="41" cy="53" r="2.8" fill="#1c1c1c"/><circle cx="59" cy="53" r="2.8" fill="#1c1c1c"/><circle cx="35" cy="61" r="4" fill="#ff7a5c" opacity=".3"/><circle cx="65" cy="61" r="4" fill="#ff7a5c" opacity=".3"/><path d="M43 ${p.b?63:62}Q50 ${p.b?68:68} 57 ${p.b?63:62}" stroke="${p.b?"#fff":"#1c1c1c"}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+ if(p.g)h+=`<g stroke="#1c3533" stroke-width="2" fill="none"><circle cx="41" cy="53" r="7"/><circle cx="59" cy="53" r="7"/><path d="M48 53h4"/></g>`;
+ return h}
+const avOf=id=>{let n=0;for(const ch of id)n+=ch.charCodeAt(0);return P[n%P.length]};
+{const sc=document.getElementById("scene");
+ const ppl=[[0,40,150],[1,160,120],[2,290,128],[3,410,150]];
+ sc.innerHTML=`<circle cx="300" cy="190" r="165" fill="#fff" opacity=".55"/><circle cx="90" cy="70" r="40" fill="#ffd166" opacity=".55"/>`+
+ ppl.map(([k,x,y],j)=>`<g class="bob d${j}"><g transform="translate(${x} ${y}) scale(1.25)">${face(P[k])}</g></g>`).join("")+
+ `<rect x="10" y="262" width="540" height="40" rx="20" fill="#e9a66f"/><rect x="10" y="262" width="540" height="12" rx="6" fill="#f4c08f"/><rect x="60" y="300" width="14" height="50" rx="6" fill="#c98552"/><rect x="486" y="300" width="14" height="50" rx="6" fill="#c98552"/>`+
+ `<g><rect x="200" y="246" width="38" height="18" rx="8" fill="#fff"/><rect x="300" y="244" width="44" height="20" rx="9" fill="#fff"/><circle cx="420" cy="254" r="10" fill="#ff7a5c"/><rect x="110" y="240" width="12" height="24" rx="4" fill="#2a9d8f" opacity=".8"/></g>`+
+ `<g class="float"><rect x="16" y="36" width="140" height="48" rx="22" fill="#fff"/><path d="M60 82l-8 16 22-16z" fill="#fff"/><text x="86" y="67" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#174e49">Et la dette ?</text></g>`+
+ `<g class="float d1"><rect x="250" y="18" width="150" height="48" rx="22" fill="#2a9d8f"/><path d="M320 64l4 18 14-18z" fill="#2a9d8f"/><text x="325" y="49" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="17" fill="#fff">On en parle !</text></g>`+
+ `<g class="float d2"><rect x="430" y="60" width="104" height="48" rx="22" fill="#ff7a5c"/><path d="M470 106l2 18 16-18z" fill="#ff7a5c"/><text x="482" y="91" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="20" fill="#fff">Ah oui ?</text></g>`}
+const KEY="args2027v1";
+let S={known:{},again:{},best:null,rep:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+let mode="cards",filt="all",deck=[],i=0;
+
+function stats(){$("sKnown").textContent=Object.keys(S.known).length+" / "+C.length;$("sBest").textContent=S.best==null?"–":S.best+" / 10";$("sRep").textContent=S.rep}
+const chipsDef=()=>[["all","Tout"],["eco",TH.eco],["fic",TH.fic],["mob",TH.mob]].concat(mode==="cards"?[["again","À revoir"]]:[]);
+function chips(){if(mode==="rep"){$("chips").innerHTML="";return}
+ if(mode!=="cards"&&filt==="again")filt="all";
+ $("chips").innerHTML=chipsDef().map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filt}">${l}</button>`).join("")}
+function build(){deck=C.filter(c=>filt==="all"?true:filt==="again"?S.again[c.id]:c.th===filt);if(i>=deck.length)i=0}
+function card(){const f=$("flip");f.classList.remove("on");
+ if(!deck.length){$("fAv").innerHTML=face(P[0]);$("fTag").textContent="Bravo";$("fQ").textContent="Aucune carte à revoir. Tout est maîtrisé !";$("fBack").innerHTML="";$("count").textContent="0 / 0";return}
+ const c=deck[i];$("fAv").innerHTML=face(avOf(c.id));$("fTag").textContent=TH[c.th]+" · "+c.t;$("fQ").textContent=c.q;
+ $("fBack").innerHTML=`<h3>En bref</h3><ul>${c.a.map(x=>`<li>${x}</li>`).join("")}</ul>`+(c.p?`<h3>La phrase à sortir</h3><blockquote>${c.p}</blockquote>`:"")+(c.c?`<h3>On pourra te répondre</h3><div class="contra">${c.c}</div>`:"");
+ $("fBack").scrollTop=0;$("count").textContent=(i+1)+" / "+deck.length;
+ $("cStatus").textContent=S.known[c.id]?"Carte maîtrisée":S.again[c.id]?"Carte à revoir":""}
+function mark(k){const c=deck[i];if(!c)return;
+ if(k){S.known[c.id]=1;delete S.again[c.id]}else{S.again[c.id]=1;delete S.known[c.id]}
+ save();stats();const was=deck.length;build();if(filt!=="again"||deck.length===was)i=(i+1)%Math.max(deck.length,1);card()}
+
+let qz=null;
+function startQuiz(){const pool=Q.filter(q=>filt==="all"||q.th===filt).slice().sort(()=>Math.random()-.5).slice(0,10);qz={l:pool,n:0,sc:0,done:false};quiz()}
+function quiz(){const b=$("quiz");const t=qz.l.length;
+ if(qz.n>=t){const s=Math.round(qz.sc*10/t);if(t===10&&(S.best==null||s>S.best)){S.best=s;save();stats()}
+  b.innerHTML=`<div class="end"><div class="big">${qz.sc}/${t}</div><h2>${qz.sc>=t*.8?"Tu es prête pour le repas de famille !":qz.sc>=t/2?"Pas mal, encore un tour ?":"Retourne quelques cartes et réessaie."}</h2><div class="ctrl"><button class="btn ok" id="qAgain">Nouveau quiz</button></div></div>`;return}
+ const q=qz.l[qz.n];
+ b.innerHTML=`<div class="bar"><i style="width:${qz.n/t*100}%"></i></div><p class="who">Question ${qz.n+1} sur ${t} · ${TH[q.th]}</p><h2>${q.q}</h2><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}</div><div id="qfb"></div>`}
+function answer(j){const q=qz.l[qz.n];const bs=document.querySelectorAll("#quiz .opt");bs.forEach((x,k)=>{x.disabled=true;if(k===q.k)x.classList.add("good");else if(k===j)x.classList.add("bad")});
+ const ok=j===q.k;if(ok)qz.sc++;
+ $("qfb").innerHTML=`<div class="fb"><b>${ok?"Exact !":"Pas tout à fait."}</b>${q.e}</div><div class="ctrl"><button class="btn ok" id="qNext">Suivante</button></div>`;$("qNext").focus()}
+
+let ri=0,rOrder=[];
+function startRep(){rOrder=R.map((_,k)=>k).sort(()=>Math.random()-.5);ri=0;rep()}
+function rep(){const b=$("rep");if(ri>=rOrder.length){b.innerHTML=`<div class="end"><div class="big">${S.rep}</div><h2>bonnes répliques au total. Rappel : vise un accord minimal, pas une victoire.</h2><div class="ctrl"><button class="btn ok" id="rAgain">Recommencer</button></div></div>`;return}
+ const r=R[rOrder[ri]];const o=r.o.map((x,k)=>[x,k]).sort(()=>Math.random()-.5);
+ b.innerHTML=`<div class="bar"><i style="width:${ri/R.length*100}%"></i></div><div class="scn"><svg class="av" viewBox="0 0 100 100" aria-hidden="true">${face(P[r.a])}</svg><div class="bubble">${r.s}</div></div><p class="who">${r.w}. Que réponds-tu ?</p><div class="opts">${o.map(([x,k])=>`<button class="opt ropt" data-k="${k}">${x[0]}</button>`).join("")}</div><div id="rfb"></div>`}
+function repAns(k){const r=R[rOrder[ri]];const x=r.o[k];
+ document.querySelectorAll("#rep .opt").forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(r.o[kk][1])b.classList.add("good");else if(kk===k)b.classList.add("bad")});
+ if(x[1]){S.rep++;save();stats()}
+ $("rfb").innerHTML=`<div class="fb"><b>${x[1]?"Bien joué !":"Risqué…"}</b>${x[2]}</div><div class="ctrl"><button class="btn ok" id="rNext">Situation suivante</button></div>`;$("rNext").focus()}
+
+function setMode(m){mode=m;document.querySelectorAll("nav.modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+ $("pCards").hidden=m!=="cards";$("pQuiz").hidden=m!=="quiz";$("pRep").hidden=m!=="rep";chips();
+ if(m==="cards"){build();card()}else if(m==="quiz")startQuiz();else startRep()}
+
+document.querySelector("nav.modes").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;chips();if(mode==="cards"){i=0;build();card()}else startQuiz()});
+const flip=()=>{if(deck.length)$("flip").classList.toggle("on")};
+$("flip").addEventListener("click",flip);
+$("flip").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+$("prev").onclick=()=>{if(deck.length){i=(i-1+deck.length)%deck.length;card()}};
+$("next").onclick=()=>{if(deck.length){i=(i+1)%deck.length;card()}};
+$("know").onclick=()=>mark(1);$("again").onclick=()=>mark(0);
+$("shuffle").onclick=()=>{deck.sort(()=>Math.random()-.5);i=0;card()};
+$("reset").onclick=()=>{S={known:{},again:{},best:null,rep:0};save();stats();build();card()};
+document.addEventListener("keydown",e=>{if(mode!=="cards"||e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click()});
+$("quiz").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="qAgain")return startQuiz();if(b.id==="qNext"){qz.n++;return quiz()}if(b.dataset.j!=null)answer(+b.dataset.j)});
+$("rep").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="rAgain")return startRep();if(b.id==="rNext"){ri++;return rep()}if(b.dataset.k!=null)repAns(+b.dataset.k)});
+stats();setMode("cards");
+
+}
+</script>
+<script>if("serviceWorker" in navigator)try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}</script>
+</body>
+</html>
